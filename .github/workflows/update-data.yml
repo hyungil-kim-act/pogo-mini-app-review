@@ -1,0 +1,141 @@
+# 데이터 갱신. 자세한 설명은 README의 "데이터 갱신"에 있다.
+# build는 읽기 권한으로 만들고 검사만 한다. 통과한 파일만 publish가 data/auto 브랜치에 올린다. main에는 쓰지 않는다.
+name: 데이터 갱신
+run-name: ${{ github.event_name == 'pull_request' && '검사' || '데이터 갱신' }}
+
+on:
+  schedule:
+    - cron: '17 18 * * 0,2,4' # 월·수·금 03:17 KST
+  workflow_dispatch:
+    inputs:
+      accept:
+        description: 사람이 확인한 확인번호 (쉼표로 구분, 보통은 비워 둠)
+        required: false
+        default: ''
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('data-pr-{0}', github.ref) || 'data-update' }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: 22.24.0
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - run: node --test tools/test/*.test.mjs
+      - run: python3 -I tools/test/test_fetch_result.py
+
+  build:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      publish: ${{ steps.pack.outputs.publish }}
+      main: ${{ steps.base.outputs.main }}
+      auto: ${{ steps.base.outputs.auto }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: main에 아직 머지되지 않은 data/auto 합치기
+        id: base
+        run: |
+          main=$(git rev-parse HEAD)
+          auto=$(git rev-parse -q --verify origin/data/auto || true)
+          echo "main=$main" >> "$GITHUB_OUTPUT"
+          echo "auto=$auto" >> "$GITHUB_OUTPUT"
+          bash tools/ci/merge-base.sh "$main" "$auto"
+      - name: 만들고 검사하기
+        id: update
+        env:
+          ACCEPT: ${{ inputs.accept }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          code=0
+          node tools/update-data.mjs --accept "$ACCEPT" --result "$RUNNER_TEMP/out/result.json" || code=$?
+          if [ "$code" = 0 ]; then node tools/update-data.mjs --check || code=1; fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: 결과 기록 만들기
+        id: pack
+        if: always()
+        env:
+          CODE: ${{ steps.update.outputs.code }}
+          MAIN: ${{ steps.base.outputs.main }}
+          AUTO: ${{ steps.base.outputs.auto }}
+        run: python3 -I tools/ci/pack.py "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: build
+          path: ${{ runner.temp }}/out
+          overwrite: true
+      - name: 중단이면 실패로 표시
+        if: always()
+        env:
+          CODE: ${{ steps.update.outputs.code }}
+        run: test "$CODE" = 0 || test "$CODE" = 2
+
+  # 데이터 파일을 실행하지 않는다. 이름과 해시만 확인해 복사하고 커밋한다
+  publish:
+    needs: build
+    if: needs.build.outputs.publish == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.push.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.build.outputs.main }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          name: build
+          path: ${{ runner.temp }}/out
+      - name: data/auto에 올리기 (force push 없음)
+        id: push
+        env:
+          MAIN: ${{ needs.build.outputs.main }}
+          AUTO: ${{ needs.build.outputs.auto }}
+        run: bash tools/ci/publish.sh "$MAIN" "$AUTO" "$RUNNER_TEMP/out"
+
+  # 피클이 읽는 최종 기록. 앞 단계가 모두 성공했을 때만 생긴다
+  record:
+    needs: [build, publish]
+    if: ${{ !cancelled() && needs.build.result == 'success' && (needs.publish.result == 'success' || needs.publish.result == 'skipped') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: build
+          path: out
+      - env:
+          COMMIT: ${{ needs.publish.outputs.commit }}
+        run: |
+          jq --arg c "$COMMIT" '.runAttempt = (env.GITHUB_RUN_ATTEMPT | tonumber) | if $c != "" then .outputCommit = $c else . end' out/result.json > result.json
+          jq -r '"**판정: \(.verdict)**\n\n```\n\(.summary)\n```\n\n출력 커밋: \(.outputCommit)"' result.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: data-result
+          path: result.json
+          overwrite: true
+          retention-days: 90

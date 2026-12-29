@@ -1,0 +1,2709 @@
+{
+ "version": 2,
+ "sources": {
+  "pvpoke": "2b9adddd7822643eb81a606d2669f2cdca561c84",
+  "scrapedduck": "34e6d6cd3e4f59435e9fd52995f579290fbc6e57"
+ },
+ "frozen": {},
+ "files": {
+  "data.js": "030b7182627a357add54ecadea646ccdec2574086013b30b93b78413f1bb0a91",
+  "leagues.js": "c0d56cec7cd15edc552d461ef9bdab63df411aea86c5fb8831feb9ff770ee7f8",
+  "moves.js": "9002332714447fea111cfd47957921faa022abbac71976cc0550a6de0f30f297",
+  "events.js": "947489195793b1f24a35bfac5e3769e27e3bbe403de8a72cae9f0518ed3bb67c",
+  "sprite-sheets.js": "88c4942ebd98276a1fa74b534941ee87285ee347ee62afd209de5c228cdc7014"
+ },
+ "events": {
+  "https://leekduck.com/events/winter-holiday-2026": {
+   "id": "winter-holiday-2026",
+   "name": "Winter Holiday 2026",
+   "type": "event",
+   "heading": "Event",
+   "start": "2026-12-22T10:00:00.000",
+   "end": "2026-12-28T20:00:00.000",
+   "bonus": [],
+   "detail": "256eb85ef75d",
+   "auto": {
+    "name": "Winter Holiday 2026",
+    "nameEn": "Winter Holiday 2026",
+    "type": "event",
+    "typeKo": "이벤트",
+    "typeEn": "Event",
+    "start": "2026-12-22 10:00",
+    "end": "2026-12-28 20:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/holiday-gift-timed-research": {
+   "id": "holiday-gift-timed-research",
+   "name": "Holiday Gift Timed Research",
+   "type": "timed-research",
+   "heading": "Timed Research",
+   "start": "2026-12-25T00:00:00.000",
+   "end": "2026-12-28T20:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "Holiday Gift Timed Research",
+    "nameEn": "Holiday Gift Timed Research",
+    "type": "timed-research",
+    "typeKo": "시간제한 리서치",
+    "typeEn": "Timed Research",
+    "start": "2026-12-25 00:00",
+    "end": "2026-12-28 20:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/max-mondays-2026-12-28": {
+   "id": "max-mondays-2026-12-28",
+   "name": "Dynamax Magikarp during Max Monday",
+   "type": "max-mondays",
+   "heading": "Max Mondays",
+   "start": "2026-12-28T06:00:00.000",
+   "end": "2026-12-28T21:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "맥스 먼데이: 다이맥스 잉어킹",
+    "nameEn": "Dynamax Magikarp during Max Monday",
+    "type": "max-mondays",
+    "typeKo": "맥스 먼데이",
+    "typeEn": "Max Monday",
+    "start": "2026-12-28 06:00",
+    "end": "2026-12-28 21:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition": {
+   "id": "gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition",
+   "name": "Master League: Mega Edition and Holiday Cup: Great League Edition | Daydream Destinations",
+   "type": "go-battle-league",
+   "heading": "GO Battle League",
+   "start": "2026-12-22T21:00:00.000Z",
+   "end": "2026-12-29T21:00:00.000Z",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "마스터 메가 · 홀리데이컵 (슈퍼)",
+    "nameEn": "Master League: Mega Edition and Holiday Cup: Great League Edition",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "typeEn": "GO Battle League",
+    "start": "2026-12-23 06:00",
+    "end": "2026-12-30 06:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/lugia-in-5-star-raid-battles-december-2026": {
+   "id": "lugia-in-5-star-raid-battles-december-2026",
+   "name": "Lugia in 5-star Raid Battles",
+   "type": "raid-battles",
+   "heading": "Raid Battles",
+   "start": "2026-12-23T06:00:00.000",
+   "end": "2026-12-29T22:00:00.000",
+   "bonus": [],
+   "detail": "af8032c118ae",
+   "auto": {
+    "name": "루기아 5성 레이드",
+    "nameEn": "Lugia in 5-star Raid Battles",
+    "type": "raid-battles",
+    "typeKo": "5성 레이드",
+    "typeEn": "Raid Battles",
+    "start": "2026-12-23 06:00",
+    "end": "2026-12-29 22:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/mega-glalie-in-mega-raids-december-2026": {
+   "id": "mega-glalie-in-mega-raids-december-2026",
+   "name": "Mega Glalie in Mega Raids",
+   "type": "raid-battles",
+   "heading": "Raid Battles",
+   "start": "2026-12-23T06:00:00.000",
+   "end": "2026-12-29T22:00:00.000",
+   "bonus": [],
+   "detail": "309d7656c160",
+   "auto": {
+    "name": "메가 얼음귀신 메가 레이드",
+    "nameEn": "Mega Glalie in Mega Raids",
+    "type": "raid-battles",
+    "typeKo": "메가 레이드",
+    "typeEn": "Raid Battles",
+    "start": "2026-12-23 06:00",
+    "end": "2026-12-29 22:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/raidhour20261230": {
+   "id": "raidhour20261230",
+   "name": "Tornadus (Therian Forme), Thundurus (Therian Forme), and Landorus (Therian Forme) Raid Hour",
+   "type": "raid-hour",
+   "heading": "Raid Hour",
+   "start": "2026-12-30T18:00:00.000",
+   "end": "2026-12-30T19:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "토네로스 (영물폼)·볼트로스 (영물폼)·랜드로스 (영물폼) 레이드 아워",
+    "nameEn": "Tornadus (Therian Forme), Thundurus (Therian Forme), and Landorus (Therian Forme) Raid Hour",
+    "type": "raid-hour",
+    "typeKo": "레이드 아워",
+    "typeEn": "Raid Hour",
+    "start": "2026-12-30 18:00",
+    "end": "2026-12-30 19:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/pokemonspotlighthour2026-12-31": {
+   "id": "pokemonspotlighthour2026-12-31",
+   "name": "Plusle and Minun Spotlight Hour",
+   "type": "pokemon-spotlight-hour",
+   "heading": "Pokémon Spotlight Hour",
+   "start": "2026-12-31T18:00:00.000",
+   "end": "2026-12-31T19:00:00.000",
+   "bonus": [
+    "2× Catch Candy"
+   ],
+   "detail": "d370b462a3f5",
+   "auto": {
+    "name": "플러시·마이농 스포트라이트 아워",
+    "nameEn": "Plusle and Minun Spotlight Hour",
+    "type": "pokemon-spotlight-hour",
+    "typeKo": "스포트라이트 아워",
+    "typeEn": "Spotlight Hour",
+    "start": "2026-12-31 18:00",
+    "end": "2026-12-31 19:00",
+    "notes": {
+     "notes": [
+      "포획 사탕 2배"
+     ],
+     "notesEn": [
+      "2× Catch Candy"
+     ]
+    }
+   }
+  },
+  "https://leekduck.com/events/duolingo-timed-research-2026": {
+   "id": "duolingo-timed-research-2026",
+   "name": "Pokémon GO and Duolingo Timed Research",
+   "type": "timed-research",
+   "heading": "Timed Research",
+   "start": "2026-11-17T01:00:00.000Z",
+   "end": "2026-12-31T23:59:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "Pokémon GO and Duolingo Timed Research",
+    "nameEn": "Pokémon GO and Duolingo Timed Research",
+    "type": "timed-research",
+    "typeKo": "시간제한 리서치",
+    "typeEn": "Timed Research",
+    "start": "2026-11-17 10:00",
+    "end": "2026-12-31 23:59",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/january-communitydayclassic2027": {
+   "id": "january-communitydayclassic2027",
+   "name": "Treecko Community Day Classic",
+   "type": "community-day",
+   "heading": "Community Day",
+   "start": "2027-01-02T14:00:00.000",
+   "end": "2027-01-02T17:00:00.000",
+   "bonus": [
+    "Increased Spawns",
+    "3x Catch XP",
+    "3-hour Incense",
+    "1-hour Lures"
+   ],
+   "detail": "7dbd45440081",
+   "auto": {
+    "name": "나무지기 커뮤니티 데이 복각",
+    "nameEn": "Treecko Community Day Classic",
+    "type": "community-day",
+    "typeKo": "커뮤니티 데이",
+    "typeEn": "Community Day",
+    "start": "2027-01-02 14:00",
+    "end": "2027-01-02 17:00",
+    "notes": {
+     "notes": [
+      "대량 발생",
+      "포획 XP 3배",
+      "향로 3시간 지속",
+      "루어모듈 1시간 지속"
+     ],
+     "notesEn": [
+      "Increased Spawns",
+      "3x Catch XP",
+      "3-hour Incense",
+      "1-hour Lures"
+     ]
+    }
+   }
+  },
+  "https://leekduck.com/events/earn-xp-every-day": {
+   "id": "earn-xp-every-day",
+   "name": "Earn XP Every Day",
+   "type": "timed-research",
+   "heading": "Timed Research",
+   "start": "2026-12-15T10:00:00.000",
+   "end": "2027-01-03T10:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "Earn XP Every Day",
+    "nameEn": "Earn XP Every Day",
+    "type": "timed-research",
+    "typeKo": "시간제한 리서치",
+    "typeEn": "Timed Research",
+    "start": "2026-12-15 10:00",
+    "end": "2027-01-03 10:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/new-years-2027": {
+   "id": "new-years-2027",
+   "name": "New Year's 2027",
+   "type": "event",
+   "heading": "Event",
+   "start": "2026-12-29T10:00:00.000",
+   "end": "2027-01-04T20:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "New Year's 2027",
+    "nameEn": "New Year's 2027",
+    "type": "event",
+    "typeKo": "이벤트",
+    "typeEn": "Event",
+    "start": "2026-12-29 10:00",
+    "end": "2027-01-04 20:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/max-mondays-2027-01-04": {
+   "id": "max-mondays-2027-01-04",
+   "name": "Dynamax Roggenrola during Max Monday",
+   "type": "max-mondays",
+   "heading": "Max Mondays",
+   "start": "2027-01-04T06:00:00.000",
+   "end": "2027-01-04T21:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "맥스 먼데이: 다이맥스 단굴",
+    "nameEn": "Dynamax Roggenrola during Max Monday",
+    "type": "max-mondays",
+    "typeKo": "맥스 먼데이",
+    "typeEn": "Max Monday",
+    "start": "2027-01-04 06:00",
+    "end": "2027-01-04 21:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/go-pass-december-2026": {
+   "id": "go-pass-december-2026",
+   "name": "GO Pass: December",
+   "type": "go-pass",
+   "heading": "GO Pass",
+   "start": "2026-12-01T10:00:00.000",
+   "end": "2027-01-05T10:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "GO 패스: 12월",
+    "nameEn": "GO Pass: December",
+    "type": "go-pass",
+    "typeKo": "GO 패스",
+    "typeEn": "GO Pass",
+    "start": "2026-12-01 10:00",
+    "end": "2027-01-05 10:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-2": {
+   "id": "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-2",
+   "name": "Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition | Daydream Destinations",
+   "type": "go-battle-league",
+   "heading": "GO Battle League",
+   "start": "2026-12-29T21:00:00.000Z",
+   "end": "2027-01-05T21:00:00.000Z",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "슈퍼 메가 · 하이퍼 메가 · 마스터 메가",
+    "nameEn": "Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "typeEn": "GO Battle League",
+    "start": "2026-12-30 06:00",
+    "end": "2027-01-06 06:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/shadow-dialga-in-shadow-raids-december-2026": {
+   "id": "shadow-dialga-in-shadow-raids-december-2026",
+   "name": "Shadow Dialga in Shadow Raids",
+   "type": "raid-battles",
+   "heading": "Raid Battles",
+   "start": "2026-12-02T06:00:00.000",
+   "end": "2027-01-05T22:00:00.000",
+   "bonus": [],
+   "detail": "2d41931db841",
+   "auto": {
+    "name": "그림자 디아루가 레이드",
+    "nameEn": "Shadow Dialga in Shadow Raids",
+    "type": "raid-battles",
+    "typeKo": "그림자 레이드",
+    "typeEn": "Raid Battles",
+    "start": "2026-12-02 06:00",
+    "end": "2027-01-05 22:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/mega-falinks-in-mega-raids-december-2026": {
+   "id": "mega-falinks-in-mega-raids-december-2026",
+   "name": "Mega Falinks in Mega Raids",
+   "type": "raid-battles",
+   "heading": "Raid Battles",
+   "start": "2026-12-30T06:00:00.000",
+   "end": "2027-01-05T22:00:00.000",
+   "bonus": [],
+   "detail": "a1df444dd7b0",
+   "auto": {
+    "name": "메가 대여르 메가 레이드",
+    "nameEn": "Mega Falinks in Mega Raids",
+    "type": "raid-battles",
+    "typeKo": "메가 레이드",
+    "typeEn": "Raid Battles",
+    "start": "2026-12-30 06:00",
+    "end": "2027-01-05 22:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026": {
+   "id": "tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026",
+   "name": "Tornadus, Thundurus, and Landorus (Therian Formes) in 5-star Raid Battles",
+   "type": "raid-battles",
+   "heading": "Raid Battles",
+   "start": "2026-12-30T06:00:00.000",
+   "end": "2027-01-05T22:00:00.000",
+   "bonus": [],
+   "detail": "ad1ceeb1e37e",
+   "auto": {
+    "name": "토네로스·볼트로스·랜드로스 (영물폼) 5성 레이드",
+    "nameEn": "Tornadus, Thundurus, and Landorus (Therian Formes) in 5-star Raid Battles",
+    "type": "raid-battles",
+    "typeKo": "5성 레이드",
+    "typeEn": "Raid Battles",
+    "start": "2026-12-30 06:00",
+    "end": "2027-01-05 22:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/raidhour20270106": {
+   "id": "raidhour20270106",
+   "name": "Mega Latios Raid Hour",
+   "type": "raid-hour",
+   "heading": "Raid Hour",
+   "start": "2027-01-06T18:00:00.000",
+   "end": "2027-01-06T19:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "메가 라티오스 레이드 아워",
+    "nameEn": "Mega Latios Raid Hour",
+    "type": "raid-hour",
+    "typeKo": "레이드 아워",
+    "typeEn": "Raid Hour",
+    "start": "2027-01-06 18:00",
+    "end": "2027-01-06 19:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/pokemonspotlighthour2027-01-07": {
+   "id": "pokemonspotlighthour2027-01-07",
+   "name": "Machop Spotlight Hour",
+   "type": "pokemon-spotlight-hour",
+   "heading": "Pokémon Spotlight Hour",
+   "start": "2027-01-07T18:00:00.000",
+   "end": "2027-01-07T19:00:00.000",
+   "bonus": [
+    "2× Transfer Candy"
+   ],
+   "detail": "f9aec32cba5f",
+   "auto": {
+    "name": "알통몬 스포트라이트 아워",
+    "nameEn": "Machop Spotlight Hour",
+    "type": "pokemon-spotlight-hour",
+    "typeKo": "스포트라이트 아워",
+    "typeEn": "Spotlight Hour",
+    "start": "2027-01-07 18:00",
+    "end": "2027-01-07 19:00",
+    "notes": {
+     "notes": [
+      "박사 보내기 사탕 2배"
+     ],
+     "notesEn": [
+      "2× Transfer Candy"
+     ]
+    }
+   }
+  },
+  "https://leekduck.com/events/froslass-super-mega-raid-day-2027": {
+   "id": "froslass-super-mega-raid-day-2027",
+   "name": "Froslass Super Mega Raid Day",
+   "type": "raid-day",
+   "heading": "Raid Day",
+   "start": "2027-01-09T14:00:00.000",
+   "end": "2027-01-09T17:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "눈여아 슈퍼 메가 레이드 데이",
+    "nameEn": "Froslass Super Mega Raid Day",
+    "type": "raid-day",
+    "typeKo": "레이드 데이",
+    "typeEn": "Raid Day",
+    "start": "2027-01-09 14:00",
+    "end": "2027-01-09 17:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/winter-marathon-warming-up-2027": {
+   "id": "winter-marathon-warming-up-2027",
+   "name": "Winter Marathon: Warming Up",
+   "type": "event",
+   "heading": "Event",
+   "start": "2027-01-05T10:00:00.000",
+   "end": "2027-01-11T20:00:00.000",
+   "bonus": [],
+   "detail": "256eb85ef75d",
+   "auto": {
+    "name": "Winter Marathon: Warming Up",
+    "nameEn": "Winter Marathon: Warming Up",
+    "type": "event",
+    "typeKo": "이벤트",
+    "typeEn": "Event",
+    "start": "2027-01-05 10:00",
+    "end": "2027-01-11 20:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/max-mondays-2027-01-11": {
+   "id": "max-mondays-2027-01-11",
+   "name": "Dynamax Slowpoke during Max Monday",
+   "type": "max-mondays",
+   "heading": "Max Mondays",
+   "start": "2027-01-11T06:00:00.000",
+   "end": "2027-01-11T21:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "맥스 먼데이: 다이맥스 야돈",
+    "nameEn": "Dynamax Slowpoke during Max Monday",
+    "type": "max-mondays",
+    "typeKo": "맥스 먼데이",
+    "typeEn": "Max Monday",
+    "start": "2027-01-11 06:00",
+    "end": "2027-01-11 21:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_fighting-cup-great-league-edition": {
+   "id": "gbl-daydream-destinations_great-league-mega-edition_fighting-cup-great-league-edition",
+   "name": "Great League: Mega Edition and Fighting Cup: Great League Edition | Daydream Destinations",
+   "type": "go-battle-league",
+   "heading": "GO Battle League",
+   "start": "2027-01-05T21:00:00.000Z",
+   "end": "2027-01-12T21:00:00.000Z",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "슈퍼 메가 · 파이팅컵 (슈퍼)",
+    "nameEn": "Great League: Mega Edition and Fighting Cup: Great League Edition",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "typeEn": "GO Battle League",
+    "start": "2027-01-06 06:00",
+    "end": "2027-01-13 06:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/mega-latios-in-mega-raids-january-2027": {
+   "id": "mega-latios-in-mega-raids-january-2027",
+   "name": "Mega Latios in Mega Raids",
+   "type": "raid-battles",
+   "heading": "Raid Battles",
+   "start": "2027-01-06T06:00:00.000",
+   "end": "2027-01-12T22:00:00.000",
+   "bonus": [],
+   "detail": "a5bb1b3b096b",
+   "auto": {
+    "name": "메가 라티오스 메가 레이드",
+    "nameEn": "Mega Latios in Mega Raids",
+    "type": "raid-battles",
+    "typeKo": "메가 레이드",
+    "typeEn": "Raid Battles",
+    "start": "2027-01-06 06:00",
+    "end": "2027-01-12 22:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/raidhour20270113": {
+   "id": "raidhour20270113",
+   "name": "Mega Latias Raid Hour",
+   "type": "raid-hour",
+   "heading": "Raid Hour",
+   "start": "2027-01-13T18:00:00.000",
+   "end": "2027-01-13T19:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "메가 라티아스 레이드 아워",
+    "nameEn": "Mega Latias Raid Hour",
+    "type": "raid-hour",
+    "typeKo": "레이드 아워",
+    "typeEn": "Raid Hour",
+    "start": "2027-01-13 18:00",
+    "end": "2027-01-13 19:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/pokemonspotlighthour2027-01-14": {
+   "id": "pokemonspotlighthour2027-01-14",
+   "name": "Shroomish Spotlight Hour",
+   "type": "pokemon-spotlight-hour",
+   "heading": "Pokémon Spotlight Hour",
+   "start": "2027-01-14T18:00:00.000",
+   "end": "2027-01-14T19:00:00.000",
+   "bonus": [
+    "2× Catch Stardust"
+   ],
+   "detail": "494833a8e285",
+   "auto": {
+    "name": "버섯꼬 스포트라이트 아워",
+    "nameEn": "Shroomish Spotlight Hour",
+    "type": "pokemon-spotlight-hour",
+    "typeKo": "스포트라이트 아워",
+    "typeEn": "Spotlight Hour",
+    "start": "2027-01-14 18:00",
+    "end": "2027-01-14 19:00",
+    "notes": {
+     "notes": [
+      "포획 별의모래 2배"
+     ],
+     "notesEn": [
+      "2× Catch Stardust"
+     ]
+    }
+   }
+  },
+  "https://leekduck.com/events/pokemon-x-adidas-2026": {
+   "id": "pokemon-x-adidas-2026",
+   "name": "adidas × Pokémon Timed Research",
+   "type": "research",
+   "heading": "Research",
+   "start": "2026-09-25T10:00:00.000",
+   "end": "2027-01-15T20:00:00.000",
+   "bonus": [],
+   "detail": "c7de4c829f09",
+   "auto": {
+    "name": "adidas × Pokémon Timed Research",
+    "nameEn": "adidas × Pokémon Timed Research",
+    "type": "research",
+    "typeKo": "리서치",
+    "typeEn": "Event",
+    "start": "2026-09-25 10:00",
+    "end": "2027-01-15 20:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/january-communityday2027": {
+   "id": "january-communityday2027",
+   "name": "Charcadet Community Day",
+   "type": "community-day",
+   "heading": "Community Day",
+   "start": "2027-01-16T14:00:00.000",
+   "end": "2027-01-16T17:00:00.000",
+   "bonus": [
+    "Increased Spawns",
+    "3x Catch Stardust",
+    "2x Catch Candy",
+    "2x Chance for Trainers level 31 and up to receive Candy XL from catching Pokémon",
+    "3-hour Incense",
+    "1-hour Lures",
+    "One additional Special Trade for a maximum of two for the day",
+    "50% less Stardust for trades"
+   ],
+   "detail": "6c603996a917",
+   "auto": {
+    "name": "카르본 커뮤니티 데이",
+    "nameEn": "Charcadet Community Day",
+    "type": "community-day",
+    "typeKo": "커뮤니티 데이",
+    "typeEn": "Community Day",
+    "start": "2027-01-16 14:00",
+    "end": "2027-01-16 17:00",
+    "notes": {
+     "notes": [
+      "대량 발생",
+      "포획 별의모래 3배",
+      "포획 사탕 2배",
+      "2x Chance for Trainers level 31 and up to receive Candy XL from catching Pokémon",
+      "향로 3시간 지속",
+      "루어모듈 1시간 지속",
+      "One additional Special Trade for a maximum of two for the day",
+      "교환 별의모래 50% 할인"
+     ],
+     "notesEn": [
+      "Increased Spawns",
+      "3x Catch Stardust",
+      "2x Catch Candy",
+      "2x Chance for Trainers level 31 and up to receive Candy XL from catching Pokémon",
+      "3-hour Incense",
+      "1-hour Lures",
+      "One additional Special Trade for a maximum of two for the day",
+      "50% less Stardust for trades"
+     ]
+    }
+   }
+  },
+  "https://leekduck.com/events/gigantamax-inteleon-max-battle-day-makeup": {
+   "id": "gigantamax-inteleon-max-battle-day-makeup",
+   "name": "[Makeup] Gigantamax Inteleon Max Battle Day",
+   "type": "max-battles",
+   "heading": "Max Battles",
+   "start": "2027-01-17T14:00:00.000",
+   "end": "2027-01-17T17:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "[보상] 거다이맥스 인텔리레온 배틀 데이",
+    "nameEn": "[Makeup] Gigantamax Inteleon Max Battle Day",
+    "type": "max-battles",
+    "typeKo": "맥스 배틀 데이",
+    "typeEn": "Max Battle Day",
+    "start": "2027-01-17 14:00",
+    "end": "2027-01-17 17:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-12": {
+   "id": "choose-your-path-daydream-destinations-2027-01-12",
+   "name": "Choose Your Path: Daydream Destinations (January 12, 2027)",
+   "type": "choose-your-path",
+   "heading": "Choose Your Path",
+   "start": "2027-01-12T10:00:00.000",
+   "end": "2027-01-18T20:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "선택형 리서치: 꿈꾸는 목적지 (1/12)",
+    "nameEn": "Choose Your Path: Daydream Destinations (January 12, 2027)",
+    "type": "choose-your-path",
+    "typeKo": "시간제한 리서치",
+    "typeEn": "Event",
+    "start": "2027-01-12 10:00",
+    "end": "2027-01-18 20:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/max-mondays-2027-01-18": {
+   "id": "max-mondays-2027-01-18",
+   "name": "Dynamax Mareanie during Max Monday",
+   "type": "max-mondays",
+   "heading": "Max Mondays",
+   "start": "2027-01-18T06:00:00.000",
+   "end": "2027-01-18T21:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "맥스 먼데이: 다이맥스 시마사리",
+    "nameEn": "Dynamax Mareanie during Max Monday",
+    "type": "max-mondays",
+    "typeKo": "맥스 먼데이",
+    "typeEn": "Max Monday",
+    "start": "2027-01-18 06:00",
+    "end": "2027-01-18 21:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/gbl-daydream-destinations_ultra-league-mega-edition_jungle-cup-great-league-edition": {
+   "id": "gbl-daydream-destinations_ultra-league-mega-edition_jungle-cup-great-league-edition",
+   "name": "Ultra League: Mega Edition and Jungle Cup: Great League Edition | Daydream Destinations",
+   "type": "go-battle-league",
+   "heading": "GO Battle League",
+   "start": "2027-01-12T21:00:00.000Z",
+   "end": "2027-01-19T21:00:00.000Z",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "하이퍼 메가 · 정글컵 (슈퍼)",
+    "nameEn": "Ultra League: Mega Edition and Jungle Cup: Great League Edition",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "typeEn": "GO Battle League",
+    "start": "2027-01-13 06:00",
+    "end": "2027-01-20 06:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/mega-latias-in-mega-raids-january-2027": {
+   "id": "mega-latias-in-mega-raids-january-2027",
+   "name": "Mega Latias in Mega Raids",
+   "type": "raid-battles",
+   "heading": "Raid Battles",
+   "start": "2027-01-13T06:00:00.000",
+   "end": "2027-01-19T22:00:00.000",
+   "bonus": [],
+   "detail": "4b7cab2651f1",
+   "auto": {
+    "name": "메가 라티아스 메가 레이드",
+    "nameEn": "Mega Latias in Mega Raids",
+    "type": "raid-battles",
+    "typeKo": "메가 레이드",
+    "typeEn": "Raid Battles",
+    "start": "2027-01-13 06:00",
+    "end": "2027-01-19 22:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/raidhour20270120": {
+   "id": "raidhour20270120",
+   "name": "Raikou, Entei, and Suicune Raid Hour",
+   "type": "raid-hour",
+   "heading": "Raid Hour",
+   "start": "2027-01-20T18:00:00.000",
+   "end": "2027-01-20T19:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "라이코·앤테이·스이쿤 레이드 아워",
+    "nameEn": "Raikou, Entei, and Suicune Raid Hour",
+    "type": "raid-hour",
+    "typeKo": "레이드 아워",
+    "typeEn": "Raid Hour",
+    "start": "2027-01-20 18:00",
+    "end": "2027-01-20 19:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/pokemonspotlighthour2027-01-21": {
+   "id": "pokemonspotlighthour2027-01-21",
+   "name": "Goldeen, Remoraid, and Finneon Spotlight Hour",
+   "type": "pokemon-spotlight-hour",
+   "heading": "Pokémon Spotlight Hour",
+   "start": "2027-01-21T18:00:00.000",
+   "end": "2027-01-21T19:00:00.000",
+   "bonus": [
+    "2× Evolution XP"
+   ],
+   "detail": "93e73a7b9d05",
+   "auto": {
+    "name": "콘치·총어·형광어 스포트라이트 아워",
+    "nameEn": "Goldeen, Remoraid, and Finneon Spotlight Hour",
+    "type": "pokemon-spotlight-hour",
+    "typeKo": "스포트라이트 아워",
+    "typeEn": "Spotlight Hour",
+    "start": "2027-01-21 18:00",
+    "end": "2027-01-21 19:00",
+    "notes": {
+     "notes": [
+      "진화 XP 2배"
+     ],
+     "notesEn": [
+      "2× Evolution XP"
+     ]
+    }
+   }
+  },
+  "https://leekduck.com/events/gigantamax-toxtricity-max-battle-day-2027": {
+   "id": "gigantamax-toxtricity-max-battle-day-2027",
+   "name": "Gigantamax Toxtricity Max Battle Day",
+   "type": "max-battles",
+   "heading": "Max Battles",
+   "start": "2027-01-23T14:00:00.000",
+   "end": "2027-01-23T17:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "거다이맥스 스트린더 배틀 데이",
+    "nameEn": "Gigantamax Toxtricity Max Battle Day",
+    "type": "max-battles",
+    "typeKo": "맥스 배틀 데이",
+    "typeEn": "Max Battle Day",
+    "start": "2027-01-23 14:00",
+    "end": "2027-01-23 17:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/gone-fishing-2027": {
+   "id": "gone-fishing-2027",
+   "name": "Gone Fishing",
+   "type": "event",
+   "heading": "Event",
+   "start": "2027-01-19T10:00:00.000",
+   "end": "2027-01-25T20:00:00.000",
+   "bonus": [],
+   "detail": "256eb85ef75d",
+   "auto": {
+    "name": "Gone Fishing",
+    "nameEn": "Gone Fishing",
+    "type": "event",
+    "typeKo": "이벤트",
+    "typeEn": "Event",
+    "start": "2027-01-19 10:00",
+    "end": "2027-01-25 20:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/max-mondays-2027-01-25": {
+   "id": "max-mondays-2027-01-25",
+   "name": "Dynamax Trapinch during Max Monday",
+   "type": "max-mondays",
+   "heading": "Max Mondays",
+   "start": "2027-01-25T06:00:00.000",
+   "end": "2027-01-25T21:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "맥스 먼데이: 다이맥스 톱치",
+    "nameEn": "Dynamax Trapinch during Max Monday",
+    "type": "max-mondays",
+    "typeKo": "맥스 먼데이",
+    "typeEn": "Max Monday",
+    "start": "2027-01-25 06:00",
+    "end": "2027-01-25 21:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_master-league": {
+   "id": "gbl-daydream-destinations_master-league-mega-edition_master-league",
+   "name": "Master League: Mega Edition and Master League | Daydream Destinations",
+   "type": "go-battle-league",
+   "heading": "GO Battle League",
+   "start": "2027-01-19T21:00:00.000Z",
+   "end": "2027-01-26T21:00:00.000Z",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "마스터 메가 · 마스터리그",
+    "nameEn": "Master League: Mega Edition and Master League",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "typeEn": "GO Battle League",
+    "start": "2027-01-20 06:00",
+    "end": "2027-01-27 06:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/mega-mawile-in-mega-raids-january-2027": {
+   "id": "mega-mawile-in-mega-raids-january-2027",
+   "name": "Mega Mawile in Mega Raids",
+   "type": "raid-battles",
+   "heading": "Raid Battles",
+   "start": "2027-01-20T06:00:00.000",
+   "end": "2027-01-26T22:00:00.000",
+   "bonus": [],
+   "detail": "6c3cecc3adcb",
+   "auto": {
+    "name": "메가 입치트 메가 레이드",
+    "nameEn": "Mega Mawile in Mega Raids",
+    "type": "raid-battles",
+    "typeKo": "메가 레이드",
+    "typeEn": "Raid Battles",
+    "start": "2027-01-20 06:00",
+    "end": "2027-01-26 22:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/raikou-entei-suicune-in-5-star-raid-battles-january-2027": {
+   "id": "raikou-entei-suicune-in-5-star-raid-battles-january-2027",
+   "name": "Raikou, Entei, and Suicune in 5-star Raid Battles",
+   "type": "raid-battles",
+   "heading": "Raid Battles",
+   "start": "2027-01-20T06:00:00.000",
+   "end": "2027-01-26T22:00:00.000",
+   "bonus": [],
+   "detail": "d48f7e34683b",
+   "auto": {
+    "name": "라이코·앤테이·스이쿤 5성 레이드",
+    "nameEn": "Raikou, Entei, and Suicune in 5-star Raid Battles",
+    "type": "raid-battles",
+    "typeKo": "5성 레이드",
+    "typeEn": "Raid Battles",
+    "start": "2027-01-20 06:00",
+    "end": "2027-01-26 22:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/raidhour20270127": {
+   "id": "raidhour20270127",
+   "name": "Reshiram Raid Hour",
+   "type": "raid-hour",
+   "heading": "Raid Hour",
+   "start": "2027-01-27T18:00:00.000",
+   "end": "2027-01-27T19:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "레시라무 레이드 아워",
+    "nameEn": "Reshiram Raid Hour",
+    "type": "raid-hour",
+    "typeKo": "레이드 아워",
+    "typeEn": "Raid Hour",
+    "start": "2027-01-27 18:00",
+    "end": "2027-01-27 19:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/pokemonspotlighthour2027-01-28": {
+   "id": "pokemonspotlighthour2027-01-28",
+   "name": "Stunky Spotlight Hour",
+   "type": "pokemon-spotlight-hour",
+   "heading": "Pokémon Spotlight Hour",
+   "start": "2027-01-28T18:00:00.000",
+   "end": "2027-01-28T19:00:00.000",
+   "bonus": [
+    "2× Catch XP"
+   ],
+   "detail": "9cb512694346",
+   "auto": {
+    "name": "스컹뿡 스포트라이트 아워",
+    "nameEn": "Stunky Spotlight Hour",
+    "type": "pokemon-spotlight-hour",
+    "typeKo": "스포트라이트 아워",
+    "typeEn": "Spotlight Hour",
+    "start": "2027-01-28 18:00",
+    "end": "2027-01-28 19:00",
+    "notes": {
+     "notes": [
+      "포획 XP 2배"
+     ],
+     "notesEn": [
+      "2× Catch XP"
+     ]
+    }
+   }
+  },
+  "https://leekduck.com/events/super-mega-raid-day-january-30-2027": {
+   "id": "super-mega-raid-day-january-30-2027",
+   "name": "Super Mega Raid Day",
+   "type": "raid-day",
+   "heading": "Raid Day",
+   "start": "2027-01-30T14:00:00.000",
+   "end": "2027-01-30T17:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "슈퍼 메가 레이드 데이",
+    "nameEn": "Super Mega Raid Day",
+    "type": "raid-day",
+    "typeKo": "레이드 데이",
+    "typeEn": "Raid Day",
+    "start": "2027-01-30 14:00",
+    "end": "2027-01-30 17:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-26": {
+   "id": "choose-your-path-daydream-destinations-2027-01-26",
+   "name": "Choose Your Path: Daydream Destinations (January 26, 2027)",
+   "type": "choose-your-path",
+   "heading": "Choose Your Path",
+   "start": "2027-01-26T10:00:00.000",
+   "end": "2027-02-01T20:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "선택형 리서치: 꿈꾸는 목적지 (1/26)",
+    "nameEn": "Choose Your Path: Daydream Destinations (January 26, 2027)",
+    "type": "choose-your-path",
+    "typeKo": "시간제한 리서치",
+    "typeEn": "Event",
+    "start": "2027-01-26 10:00",
+    "end": "2027-02-01 20:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/go-pass-january-2027": {
+   "id": "go-pass-january-2027",
+   "name": "GO Pass: January",
+   "type": "go-pass",
+   "heading": "GO Pass",
+   "start": "2027-01-05T10:00:00.000",
+   "end": "2027-02-02T10:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "GO 패스: 1월",
+    "nameEn": "GO Pass: January",
+    "type": "go-pass",
+    "typeKo": "GO 패스",
+    "typeEn": "GO Pass",
+    "start": "2027-01-05 10:00",
+    "end": "2027-02-02 10:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-3": {
+   "id": "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-3",
+   "name": "Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition | Daydream Destinations",
+   "type": "go-battle-league",
+   "heading": "GO Battle League",
+   "start": "2027-01-26T21:00:00.000Z",
+   "end": "2027-02-02T21:00:00.000Z",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "슈퍼 메가 · 하이퍼 메가 · 마스터 메가",
+    "nameEn": "Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "typeEn": "GO Battle League",
+    "start": "2027-01-27 06:00",
+    "end": "2027-02-03 06:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/shadow-palkia-in-shadow-raids-january-2027": {
+   "id": "shadow-palkia-in-shadow-raids-january-2027",
+   "name": "Shadow Palkia in Shadow Raids",
+   "type": "raid-battles",
+   "heading": "Raid Battles",
+   "start": "2027-01-06T06:00:00.000",
+   "end": "2027-02-02T22:00:00.000",
+   "bonus": [],
+   "detail": "c823c3d51f2b",
+   "auto": {
+    "name": "그림자 펄기아 레이드",
+    "nameEn": "Shadow Palkia in Shadow Raids",
+    "type": "raid-battles",
+    "typeKo": "그림자 레이드",
+    "typeEn": "Raid Battles",
+    "start": "2027-01-06 06:00",
+    "end": "2027-02-02 22:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/mega-steelix-in-mega-raids-january-2027": {
+   "id": "mega-steelix-in-mega-raids-january-2027",
+   "name": "Mega Steelix in Mega Raids",
+   "type": "raid-battles",
+   "heading": "Raid Battles",
+   "start": "2027-01-27T06:00:00.000",
+   "end": "2027-02-02T22:00:00.000",
+   "bonus": [],
+   "detail": "11a377f88e32",
+   "auto": {
+    "name": "메가 강철톤 메가 레이드",
+    "nameEn": "Mega Steelix in Mega Raids",
+    "type": "raid-battles",
+    "typeKo": "메가 레이드",
+    "typeEn": "Raid Battles",
+    "start": "2027-01-27 06:00",
+    "end": "2027-02-02 22:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/reshiram-in-5-star-raid-battles-january-2027": {
+   "id": "reshiram-in-5-star-raid-battles-january-2027",
+   "name": "Reshiram in 5-star Raid Battles",
+   "type": "raid-battles",
+   "heading": "Raid Battles",
+   "start": "2027-01-27T06:00:00.000",
+   "end": "2027-02-02T22:00:00.000",
+   "bonus": [],
+   "detail": "8b3780b796bd",
+   "auto": {
+    "name": "레시라무 5성 레이드",
+    "nameEn": "Reshiram in 5-star Raid Battles",
+    "type": "raid-battles",
+    "typeKo": "5성 레이드",
+    "typeEn": "Raid Battles",
+    "start": "2027-01-27 06:00",
+    "end": "2027-02-02 22:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/february-communityday2027": {
+   "id": "february-communityday2027",
+   "name": "February Community Day",
+   "type": "community-day",
+   "heading": "Community Day",
+   "start": "2027-02-06T14:00:00.000",
+   "end": "2027-02-06T17:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "2월 커뮤니티 데이",
+    "nameEn": "February Community Day",
+    "type": "community-day",
+    "typeKo": "커뮤니티 데이",
+    "typeEn": "Community Day",
+    "start": "2027-02-06 14:00",
+    "end": "2027-02-06 17:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_master-league": {
+   "id": "gbl-daydream-destinations_great-league-mega-edition_master-league",
+   "name": "Great League: Mega Edition and Master League | Daydream Destinations",
+   "type": "go-battle-league",
+   "heading": "GO Battle League",
+   "start": "2027-02-02T21:00:00.000Z",
+   "end": "2027-02-09T21:00:00.000Z",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "슈퍼 메가 · 마스터리그",
+    "nameEn": "Great League: Mega Edition and Master League",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "typeEn": "GO Battle League",
+    "start": "2027-02-03 06:00",
+    "end": "2027-02-10 06:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/raid-day-february-2027": {
+   "id": "raid-day-february-2027",
+   "name": "Raid Day",
+   "type": "raid-day",
+   "heading": "Raid Day",
+   "start": "2027-02-13T14:00:00.000",
+   "end": "2027-02-13T17:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "레이드 데이",
+    "nameEn": "Raid Day",
+    "type": "raid-day",
+    "typeKo": "레이드 데이",
+    "typeEn": "Raid Day",
+    "start": "2027-02-13 14:00",
+    "end": "2027-02-13 17:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/gbl-daydream-destinations_ultra-league-mega-edition_love-cup-great-league-edition_2027-go-euic-cup": {
+   "id": "gbl-daydream-destinations_ultra-league-mega-edition_love-cup-great-league-edition_2027-go-euic-cup",
+   "name": "Ultra League: Mega Edition, Love Cup: Great League Edition, and 2027 GO EUIC Cup | Daydream Destinations",
+   "type": "go-battle-league",
+   "heading": "GO Battle League",
+   "start": "2027-02-09T21:00:00.000Z",
+   "end": "2027-02-16T21:00:00.000Z",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "하이퍼 메가 · 러브컵 (슈퍼) · 2027 GO EUIC컵",
+    "nameEn": "Ultra League: Mega Edition, Love Cup: Great League Edition, and 2027 GO EUIC Cup",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "typeEn": "GO Battle League",
+    "start": "2027-02-10 06:00",
+    "end": "2027-02-17 06:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/pokemon-go-tour-alola-kaohsiung-2027": {
+   "id": "pokemon-go-tour-alola-kaohsiung-2027",
+   "name": "Pokémon GO Tour: Alola - Kaohsiung 2027",
+   "type": "pokemon-go-tour",
+   "heading": "Pokémon GO Tour",
+   "start": "2027-02-19T01:00:00.000Z",
+   "end": "2027-02-21T09:00:00.000Z",
+   "bonus": [],
+   "detail": "256eb85ef75d",
+   "auto": {
+    "name": "Pokémon GO Tour: Alola - Kaohsiung 2027",
+    "nameEn": "Pokémon GO Tour: Alola - Kaohsiung 2027",
+    "type": "pokemon-go-tour",
+    "typeKo": "GO 투어",
+    "typeEn": "Event",
+    "start": "2027-02-19 10:00",
+    "end": "2027-02-21 18:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/ultra-night-pokemon-go-tour-alola-kaohsiung-2027": {
+   "id": "ultra-night-pokemon-go-tour-alola-kaohsiung-2027",
+   "name": "Ultra Night at Pokémon GO Tour: Alola - Kaohsiung 2027",
+   "type": "pokemon-go-tour",
+   "heading": "Pokémon GO Tour",
+   "start": "2027-02-19T09:00:00.000Z",
+   "end": "2027-02-21T11:00:00.000Z",
+   "bonus": [],
+   "detail": "256eb85ef75d",
+   "auto": {
+    "name": "Ultra Night at Pokémon GO Tour: Alola - Kaohsiung 2027",
+    "nameEn": "Ultra Night at Pokémon GO Tour: Alola - Kaohsiung 2027",
+    "type": "pokemon-go-tour",
+    "typeKo": "GO 투어",
+    "typeEn": "Event",
+    "start": "2027-02-19 18:00",
+    "end": "2027-02-21 20:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/pokemon-go-tour-alola-los-angeles-2027": {
+   "id": "pokemon-go-tour-alola-los-angeles-2027",
+   "name": "Pokémon GO Tour: Alola - Los Angeles 2027",
+   "type": "pokemon-go-tour",
+   "heading": "Pokémon GO Tour",
+   "start": "2027-02-19T17:00:00.000Z",
+   "end": "2027-02-22T01:00:00.000Z",
+   "bonus": [],
+   "detail": "256eb85ef75d",
+   "auto": {
+    "name": "Pokémon GO Tour: Alola - Los Angeles 2027",
+    "nameEn": "Pokémon GO Tour: Alola - Los Angeles 2027",
+    "type": "pokemon-go-tour",
+    "typeKo": "GO 투어",
+    "typeEn": "Event",
+    "start": "2027-02-20 02:00",
+    "end": "2027-02-22 10:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/choose-your-path-daydream-destinations-2027-02-16": {
+   "id": "choose-your-path-daydream-destinations-2027-02-16",
+   "name": "Choose Your Path: Daydream Destinations (February 16, 2027)",
+   "type": "choose-your-path",
+   "heading": "Choose Your Path",
+   "start": "2027-02-16T10:00:00.000",
+   "end": "2027-02-21T20:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "선택형 리서치: 꿈꾸는 목적지 (2/16)",
+    "nameEn": "Choose Your Path: Daydream Destinations (February 16, 2027)",
+    "type": "choose-your-path",
+    "typeKo": "시간제한 리서치",
+    "typeEn": "Event",
+    "start": "2027-02-16 10:00",
+    "end": "2027-02-21 20:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/ultra-night-pokemon-go-tour-alola-los-angeles-2027": {
+   "id": "ultra-night-pokemon-go-tour-alola-los-angeles-2027",
+   "name": "Ultra Night at Pokémon GO Tour: Alola - Los Angeles 2027",
+   "type": "pokemon-go-tour",
+   "heading": "Pokémon GO Tour",
+   "start": "2027-02-20T02:00:00.000Z",
+   "end": "2027-02-22T04:00:00.000Z",
+   "bonus": [],
+   "detail": "256eb85ef75d",
+   "auto": {
+    "name": "Ultra Night at Pokémon GO Tour: Alola - Los Angeles 2027",
+    "nameEn": "Ultra Night at Pokémon GO Tour: Alola - Los Angeles 2027",
+    "type": "pokemon-go-tour",
+    "typeKo": "GO 투어",
+    "typeEn": "Event",
+    "start": "2027-02-20 11:00",
+    "end": "2027-02-22 13:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-great-league-edition_2027-go-euic-cup": {
+   "id": "gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-great-league-edition_2027-go-euic-cup",
+   "name": "Master League: Mega Edition, Mega Catch Cup: Great League Edition, and 2027 GO EUIC Cup | Daydream Destinations",
+   "type": "go-battle-league",
+   "heading": "GO Battle League",
+   "start": "2027-02-16T21:00:00.000Z",
+   "end": "2027-02-23T21:00:00.000Z",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "마스터 메가 · 메가 캐치컵 (슈퍼) · 2027 GO EUIC컵",
+    "nameEn": "Master League: Mega Edition, Mega Catch Cup: Great League Edition, and 2027 GO EUIC Cup",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "typeEn": "GO Battle League",
+    "start": "2027-02-17 06:00",
+    "end": "2027-02-24 06:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/pokemon-go-tour-alola-global-2027": {
+   "id": "pokemon-go-tour-alola-global-2027",
+   "name": "Pokémon GO Tour: Alola - Global 2027",
+   "type": "pokemon-go-tour",
+   "heading": "Pokémon GO Tour",
+   "start": "2027-02-27T10:00:00.000",
+   "end": "2027-02-28T18:00:00.000",
+   "bonus": [],
+   "detail": "256eb85ef75d",
+   "auto": {
+    "name": "Pokémon GO Tour: Alola - Global 2027",
+    "nameEn": "Pokémon GO Tour: Alola - Global 2027",
+    "type": "pokemon-go-tour",
+    "typeKo": "GO 투어",
+    "typeEn": "Event",
+    "start": "2027-02-27 10:00",
+    "end": "2027-02-28 18:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/season-25-daydream-destinations": {
+   "id": "season-25-daydream-destinations",
+   "name": "Daydream Destinations",
+   "type": "season",
+   "heading": "Season",
+   "start": "2026-12-01T10:00:00.000",
+   "end": "2027-03-01T10:00:00.000",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "Daydream Destinations",
+    "nameEn": "Daydream Destinations",
+    "type": "season",
+    "typeKo": "시즌",
+    "typeEn": "Season",
+    "start": "2026-12-01 10:00",
+    "end": "2027-03-01 10:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition": {
+   "id": "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition",
+   "name": "Great League: Mega Edition, Ultra League: Mega Edition, Master League: Mega Edition, and Mega Catch Cup: Great League Edition | Daydream Destinations",
+   "type": "go-battle-league",
+   "heading": "GO Battle League",
+   "start": "2027-02-23T21:00:00.000Z",
+   "end": "2027-03-02T21:00:00.000Z",
+   "bonus": [],
+   "detail": "bcddd9cbe36f",
+   "auto": {
+    "name": "슈퍼 메가 · 하이퍼 메가 · 마스터 메가 · 메가 캐치컵 (슈퍼)",
+    "nameEn": "Great League: Mega Edition, Ultra League: Mega Edition, Master League: Mega Edition, and Mega Catch Cup: Great League Edition",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "typeEn": "GO Battle League",
+    "start": "2027-02-24 06:00",
+    "end": "2027-03-03 06:00",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/minior-showers-eta-aquariids-2027": {
+   "id": "minior-showers-eta-aquariids-2027",
+   "name": "Minior Showers: Eta Aquariids 2027",
+   "type": "event",
+   "heading": "Event",
+   "start": "2027-05-03T17:00:00.000",
+   "end": "2027-05-08T23:59:00.000",
+   "bonus": [],
+   "detail": "256eb85ef75d",
+   "auto": {
+    "name": "Minior Showers: Eta Aquariids 2027",
+    "nameEn": "Minior Showers: Eta Aquariids 2027",
+    "type": "event",
+    "typeKo": "이벤트",
+    "typeEn": "Event",
+    "start": "2027-05-03 17:00",
+    "end": "2027-05-08 23:59",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/minior-showers-southern-delta-aquariids-2027": {
+   "id": "minior-showers-southern-delta-aquariids-2027",
+   "name": "Minior Showers: Southern Delta Aquariids 2027",
+   "type": "event",
+   "heading": "Event",
+   "start": "2027-07-28T17:00:00.000",
+   "end": "2027-08-02T23:59:00.000",
+   "bonus": [],
+   "detail": "256eb85ef75d",
+   "auto": {
+    "name": "Minior Showers: Southern Delta Aquariids 2027",
+    "nameEn": "Minior Showers: Southern Delta Aquariids 2027",
+    "type": "event",
+    "typeKo": "이벤트",
+    "typeEn": "Event",
+    "start": "2027-07-28 17:00",
+    "end": "2027-08-02 23:59",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  },
+  "https://leekduck.com/events/minior-showers-perseids-2027": {
+   "id": "minior-showers-perseids-2027",
+   "name": "Minior Showers: Perseids 2027",
+   "type": "event",
+   "heading": "Event",
+   "start": "2027-08-10T17:00:00.000",
+   "end": "2027-08-15T23:59:00.000",
+   "bonus": [],
+   "detail": "256eb85ef75d",
+   "auto": {
+    "name": "Minior Showers: Perseids 2027",
+    "nameEn": "Minior Showers: Perseids 2027",
+    "type": "event",
+    "typeKo": "이벤트",
+    "typeEn": "Event",
+    "start": "2027-08-10 17:00",
+    "end": "2027-08-15 23:59",
+    "notes": {
+     "notes": [],
+     "notesEn": []
+    }
+   }
+  }
+ },
+ "approved": {
+  "updated": "2026-12-27",
+  "events": [
+   {
+    "name": "아디다스 × 포켓몬 시간제한 리서치",
+    "type": "research",
+    "typeKo": "리서치",
+    "start": "2026-09-25 10:00",
+    "end": "2027-01-15 20:00",
+    "startDate": "2026-09-25",
+    "endDate": "2027-01-15",
+    "notes": [],
+    "link": "https://leekduck.com/events/pokemon-x-adidas-2026/",
+    "typeEn": "Event",
+    "nameEn": "adidas × Pokémon Timed Research",
+    "notesEn": []
+   },
+   {
+    "name": "듀오링고 콜라보 시간제한 리서치",
+    "type": "timed-research",
+    "typeKo": "시간제한 리서치",
+    "start": "2026-11-17 10:00",
+    "end": "2026-12-31 23:59",
+    "startDate": "2026-11-17",
+    "endDate": "2026-12-31",
+    "notes": [],
+    "link": "https://leekduck.com/events/duolingo-timed-research-2026/",
+    "typeEn": "Timed Research",
+    "nameEn": "Pokémon GO and Duolingo Timed Research",
+    "notesEn": []
+   },
+   {
+    "name": "GO 패스: 12월",
+    "type": "go-pass",
+    "typeKo": "GO 패스",
+    "start": "2026-12-01 10:00",
+    "end": "2027-01-05 10:00",
+    "startDate": "2026-12-01",
+    "endDate": "2027-01-05",
+    "notes": [],
+    "link": "https://leekduck.com/events/go-pass-december-2026/",
+    "typeEn": "GO Pass",
+    "nameEn": "GO Pass: December",
+    "notesEn": []
+   },
+   {
+    "name": "꿈꾸는 목적지 시즌",
+    "type": "season",
+    "typeKo": "시즌",
+    "start": "2026-12-01 10:00",
+    "end": "2027-03-01 10:00",
+    "startDate": "2026-12-01",
+    "endDate": "2027-03-01",
+    "notes": [],
+    "link": "https://leekduck.com/events/season-25-daydream-destinations/",
+    "typeEn": "Season",
+    "nameEn": "Daydream Destinations",
+    "notesEn": []
+   },
+   {
+    "name": "그림자 디아루가 레이드",
+    "type": "raid-battles",
+    "typeKo": "그림자 레이드",
+    "start": "2026-12-02 06:00",
+    "end": "2027-01-05 22:00",
+    "startDate": "2026-12-02",
+    "endDate": "2027-01-05",
+    "notes": [],
+    "link": "https://leekduck.com/events/shadow-dialga-in-shadow-raids-december-2026/",
+    "typeEn": "Raid Battles",
+    "nameEn": "Shadow Dialga in Shadow Raids",
+    "notesEn": []
+   },
+   {
+    "name": "매일 XP 획득 시간제한 리서치",
+    "type": "timed-research",
+    "typeKo": "시간제한 리서치",
+    "start": "2026-12-15 10:00",
+    "end": "2027-01-03 10:00",
+    "startDate": "2026-12-15",
+    "endDate": "2027-01-03",
+    "notes": [],
+    "link": "https://leekduck.com/events/earn-xp-every-day/",
+    "typeEn": "Timed Research",
+    "nameEn": "Earn XP Every Day",
+    "notesEn": []
+   },
+   {
+    "name": "윈터 이벤트 2026",
+    "type": "event",
+    "typeKo": "이벤트",
+    "start": "2026-12-22 10:00",
+    "end": "2026-12-28 20:00",
+    "startDate": "2026-12-22",
+    "endDate": "2026-12-28",
+    "notes": [
+     "홀리데이 의상 포켓몬 4종·이로치 탄동 첫 등장"
+    ],
+    "link": "https://leekduck.com/events/winter-holiday-2026/",
+    "typeEn": "Event",
+    "nameEn": "Winter Holiday 2026",
+    "notesEn": [
+     "4 holiday-costumed Pokémon and Shiny Rolycoly debut"
+    ]
+   },
+   {
+    "name": "마스터리그 메가 · 홀리데이컵 (슈퍼)",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "start": "2026-12-23 06:00",
+    "end": "2026-12-30 06:00",
+    "startDate": "2026-12-23",
+    "endDate": "2026-12-30",
+    "notes": [],
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition/",
+    "typeEn": "GO Battle League",
+    "nameEn": "Master League: Mega Edition and Holiday Cup: Great League Edition",
+    "notesEn": []
+   },
+   {
+    "name": "루기아 전설 레이드",
+    "type": "raid-battles",
+    "typeKo": "5성 레이드",
+    "start": "2026-12-23 06:00",
+    "end": "2026-12-29 22:00",
+    "startDate": "2026-12-23",
+    "endDate": "2026-12-29",
+    "notes": [],
+    "link": "https://leekduck.com/events/lugia-in-5-star-raid-battles-december-2026/",
+    "typeEn": "Raid Battles",
+    "nameEn": "Lugia in 5-star Raid Battles",
+    "notesEn": []
+   },
+   {
+    "name": "메가 얼음귀신 메가 레이드",
+    "type": "raid-battles",
+    "typeKo": "메가 레이드",
+    "start": "2026-12-23 06:00",
+    "end": "2026-12-29 22:00",
+    "startDate": "2026-12-23",
+    "endDate": "2026-12-29",
+    "notes": [],
+    "link": "https://leekduck.com/events/mega-glalie-in-mega-raids-december-2026/",
+    "typeEn": "Raid Battles",
+    "nameEn": "Mega Glalie in Mega Raids",
+    "notesEn": []
+   },
+   {
+    "name": "홀리데이 선물 시간제한 리서치",
+    "type": "timed-research",
+    "typeKo": "시간제한 리서치",
+    "start": "2026-12-25 00:00",
+    "end": "2026-12-28 20:00",
+    "startDate": "2026-12-25",
+    "endDate": "2026-12-28",
+    "notes": [],
+    "link": "https://leekduck.com/events/holiday-gift-timed-research/",
+    "typeEn": "Timed Research",
+    "nameEn": "Holiday Gift Timed Research",
+    "notesEn": []
+   },
+   {
+    "name": "맥스 먼데이: 다이맥스 잉어킹",
+    "type": "max-mondays",
+    "typeKo": "맥스 먼데이",
+    "start": "2026-12-28 06:00",
+    "end": "2026-12-28 21:00",
+    "startDate": "2026-12-28",
+    "endDate": "2026-12-28",
+    "notes": [],
+    "link": "https://leekduck.com/events/max-mondays-2026-12-28/",
+    "typeEn": "Max Monday",
+    "nameEn": "Dynamax Magikarp during Max Monday",
+    "notesEn": []
+   },
+   {
+    "name": "새해 이벤트 2027",
+    "type": "event",
+    "typeKo": "이벤트",
+    "start": "2026-12-29 10:00",
+    "end": "2027-01-04 20:00",
+    "startDate": "2026-12-29",
+    "endDate": "2027-01-04",
+    "notes": [
+     "캐이시·에이팜·누리공 색이 다른 확률 UP (리서치)"
+    ],
+    "link": "https://leekduck.com/events/new-years-2027/",
+    "typeEn": "Event",
+    "nameEn": "New Year's 2027",
+    "notesEn": [
+     "Boosted Shiny odds for Abra, Aipom, Popplio (research encounters)"
+    ]
+   },
+   {
+    "name": "슈퍼·하이퍼·마스터 메가 에디션",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "start": "2026-12-30 06:00",
+    "end": "2027-01-06 06:00",
+    "startDate": "2026-12-30",
+    "endDate": "2027-01-06",
+    "notes": [
+     "승리 보상 별의모래 4배"
+    ],
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-2/",
+    "typeEn": "GO Battle League",
+    "nameEn": "Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition",
+    "notesEn": [
+     "4× Stardust from win rewards"
+    ]
+   },
+   {
+    "name": "메가 대여르 메가 레이드",
+    "type": "raid-battles",
+    "typeKo": "메가 레이드",
+    "start": "2026-12-30 06:00",
+    "end": "2027-01-05 22:00",
+    "startDate": "2026-12-30",
+    "endDate": "2027-01-05",
+    "notes": [],
+    "link": "https://leekduck.com/events/mega-falinks-in-mega-raids-december-2026/",
+    "typeEn": "Raid Battles",
+    "nameEn": "Mega Falinks in Mega Raids",
+    "notesEn": []
+   },
+   {
+    "name": "토네로스·볼트로스·랜드로스(영물) 레이드",
+    "type": "raid-battles",
+    "typeKo": "5성 레이드",
+    "start": "2026-12-30 06:00",
+    "end": "2027-01-05 22:00",
+    "startDate": "2026-12-30",
+    "endDate": "2027-01-05",
+    "notes": [],
+    "link": "https://leekduck.com/events/tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026/",
+    "typeEn": "Raid Battles",
+    "nameEn": "Tornadus, Thundurus, and Landorus (Therian Formes) in 5-star Raid Battles",
+    "notesEn": []
+   },
+   {
+    "name": "토네로스·볼트로스·랜드로스(영물) 레이드 아워",
+    "type": "raid-hour",
+    "typeKo": "레이드 아워",
+    "start": "2026-12-30 18:00",
+    "end": "2026-12-30 19:00",
+    "startDate": "2026-12-30",
+    "endDate": "2026-12-30",
+    "notes": [],
+    "link": "https://leekduck.com/events/raidhour20261230/",
+    "typeEn": "Raid Hour",
+    "nameEn": "Tornadus (Therian Forme), Thundurus (Therian Forme), and Landorus (Therian Forme) Raid Hour",
+    "notesEn": []
+   },
+   {
+    "name": "플러시 · 마이농 스포트라이트 아워",
+    "type": "pokemon-spotlight-hour",
+    "typeKo": "스포트라이트 아워",
+    "start": "2026-12-31 18:00",
+    "end": "2026-12-31 19:00",
+    "startDate": "2026-12-31",
+    "endDate": "2026-12-31",
+    "notes": [
+     "포획 사탕 2배"
+    ],
+    "link": "https://leekduck.com/events/pokemonspotlighthour2026-12-31/",
+    "typeEn": "Spotlight Hour",
+    "nameEn": "Plusle and Minun Spotlight Hour",
+    "notesEn": [
+     "2× Catch Candy"
+    ]
+   },
+   {
+    "name": "나무지기 커뮤니티 데이 복각",
+    "type": "community-day",
+    "typeKo": "커뮤니티 데이",
+    "start": "2027-01-02 14:00",
+    "end": "2027-01-02 17:00",
+    "startDate": "2027-01-02",
+    "endDate": "2027-01-02",
+    "notes": [
+     "대량 발생",
+     "포획 XP 3배",
+     "나무킹 하드플랜트"
+    ],
+    "link": "https://leekduck.com/events/january-communitydayclassic2027/",
+    "typeEn": "Community Day",
+    "nameEn": "Treecko Community Day Classic",
+    "notesEn": [
+     "Increased Spawns",
+     "3x Catch XP",
+     "Sceptile: Frenzy Plant"
+    ]
+   },
+   {
+    "name": "맥스 먼데이: 다이맥스 단굴",
+    "type": "max-mondays",
+    "typeKo": "맥스 먼데이",
+    "start": "2027-01-04 06:00",
+    "end": "2027-01-04 21:00",
+    "startDate": "2027-01-04",
+    "endDate": "2027-01-04",
+    "notes": [],
+    "link": "https://leekduck.com/events/max-mondays-2027-01-04/",
+    "typeEn": "Max Monday",
+    "nameEn": "Dynamax Roggenrola during Max Monday",
+    "notesEn": []
+   },
+   {
+    "name": "윈터 마라톤: 워밍업",
+    "type": "event",
+    "typeKo": "이벤트",
+    "start": "2027-01-05 10:00",
+    "end": "2027-01-11 20:00",
+    "startDate": "2027-01-05",
+    "endDate": "2027-01-11",
+    "notes": [
+     "색이 다른 때때무노 첫 등장",
+     "알통몬·곤율랭 색이 다른 확률 UP",
+     "5km 알: 리오르·배루키·가라르 파오리·때때무노"
+    ],
+    "link": "https://leekduck.com/events/winter-marathon-warming-up-2027/",
+    "typeEn": "Event",
+    "nameEn": "Winter Marathon: Warming Up",
+    "notesEn": [
+     "Shiny Clobbopus debut",
+     "Boosted Shiny odds for Machop and Scraggy",
+     "5km Eggs: Riolu, Tyrogue, Galarian Farfetch'd, Clobbopus"
+    ]
+   },
+   {
+    "name": "GO 패스: 1월",
+    "type": "go-pass",
+    "typeKo": "GO 패스",
+    "start": "2027-01-05 10:00",
+    "end": "2027-02-02 10:00",
+    "startDate": "2027-01-05",
+    "endDate": "2027-02-02",
+    "notes": [
+     "레시라무 조우 보상",
+     "1월 30~31일 GO포인트 일일 제한 없음"
+    ],
+    "link": "https://leekduck.com/events/go-pass-january-2027/",
+    "typeEn": "GO Pass",
+    "nameEn": "GO Pass: January",
+    "notesEn": [
+     "Encounter with Reshiram as a reward",
+     "No daily GO Points limit on January 30–31"
+    ]
+   },
+   {
+    "name": "슈퍼 메가 · 파이팅컵 (슈퍼)",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "start": "2027-01-06 06:00",
+    "end": "2027-01-13 06:00",
+    "startDate": "2027-01-06",
+    "endDate": "2027-01-13",
+    "notes": [],
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_fighting-cup-great-league-edition/",
+    "typeEn": "GO Battle League",
+    "nameEn": "Great League: Mega Edition and Fighting Cup: Great League Edition",
+    "notesEn": []
+   },
+   {
+    "name": "메가 라티오스 메가 레이드",
+    "type": "raid-battles",
+    "typeKo": "메가 레이드",
+    "start": "2027-01-06 06:00",
+    "end": "2027-01-12 22:00",
+    "startDate": "2027-01-06",
+    "endDate": "2027-01-12",
+    "notes": [],
+    "link": "https://leekduck.com/events/mega-latios-in-mega-raids-january-2027/",
+    "typeEn": "Raid Battles",
+    "nameEn": "Mega Latios in Mega Raids",
+    "notesEn": []
+   },
+   {
+    "name": "그림자 펄기아 레이드",
+    "type": "raid-battles",
+    "typeKo": "그림자 레이드",
+    "start": "2027-01-06 06:00",
+    "end": "2027-02-02 22:00",
+    "startDate": "2027-01-06",
+    "endDate": "2027-02-02",
+    "notes": [],
+    "link": "https://leekduck.com/events/shadow-palkia-in-shadow-raids-january-2027/",
+    "typeEn": "Raid Battles",
+    "nameEn": "Shadow Palkia in Shadow Raids",
+    "notesEn": []
+   },
+   {
+    "name": "메가 라티오스 레이드 아워",
+    "type": "raid-hour",
+    "typeKo": "레이드 아워",
+    "start": "2027-01-06 18:00",
+    "end": "2027-01-06 19:00",
+    "startDate": "2027-01-06",
+    "endDate": "2027-01-06",
+    "notes": [],
+    "link": "https://leekduck.com/events/raidhour20270106/",
+    "typeEn": "Raid Hour",
+    "nameEn": "Mega Latios Raid Hour",
+    "notesEn": []
+   },
+   {
+    "name": "알통몬 스포트라이트 아워",
+    "type": "pokemon-spotlight-hour",
+    "typeKo": "스포트라이트 아워",
+    "start": "2027-01-07 18:00",
+    "end": "2027-01-07 19:00",
+    "startDate": "2027-01-07",
+    "endDate": "2027-01-07",
+    "notes": [
+     "박사 보내기 사탕 2배"
+    ],
+    "link": "https://leekduck.com/events/pokemonspotlighthour2027-01-07/",
+    "typeEn": "Spotlight Hour",
+    "nameEn": "Machop Spotlight Hour",
+    "notesEn": [
+     "2× Transfer Candy"
+    ]
+   },
+   {
+    "name": "눈여아 슈퍼 메가 레이드 데이",
+    "type": "raid-day",
+    "typeKo": "레이드 데이",
+    "start": "2027-01-09 14:00",
+    "end": "2027-01-09 17:00",
+    "startDate": "2027-01-09",
+    "endDate": "2027-01-09",
+    "notes": [
+     "메가 눈여아 첫 등장",
+     "무료 레이드 패스 최대 6장"
+    ],
+    "link": "https://leekduck.com/events/froslass-super-mega-raid-day-2027/",
+    "typeEn": "Raid Day",
+    "nameEn": "Froslass Super Mega Raid Day",
+    "notesEn": [
+     "Mega Froslass debut",
+     "Up to 6 free Raid Passes"
+    ]
+   },
+   {
+    "name": "맥스 먼데이: 다이맥스 야돈",
+    "type": "max-mondays",
+    "typeKo": "맥스 먼데이",
+    "start": "2027-01-11 06:00",
+    "end": "2027-01-11 21:00",
+    "startDate": "2027-01-11",
+    "endDate": "2027-01-11",
+    "notes": [],
+    "link": "https://leekduck.com/events/max-mondays-2027-01-11/",
+    "typeEn": "Max Monday",
+    "nameEn": "Dynamax Slowpoke during Max Monday",
+    "notesEn": []
+   },
+   {
+    "name": "선택형 리서치: 꿈꾸는 목적지 (1월)",
+    "type": "choose-your-path",
+    "typeKo": "시간제한 리서치",
+    "start": "2027-01-12 10:00",
+    "end": "2027-01-18 20:00",
+    "startDate": "2027-01-12",
+    "endDate": "2027-01-18",
+    "notes": [],
+    "link": "https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-12/",
+    "typeEn": "Event",
+    "nameEn": "Choose Your Path: Daydream Destinations (January 12, 2027)",
+    "notesEn": []
+   },
+   {
+    "name": "하이퍼 메가 · 정글컵 (슈퍼)",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "start": "2027-01-13 06:00",
+    "end": "2027-01-20 06:00",
+    "startDate": "2027-01-13",
+    "endDate": "2027-01-20",
+    "notes": [],
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_ultra-league-mega-edition_jungle-cup-great-league-edition/",
+    "typeEn": "GO Battle League",
+    "nameEn": "Ultra League: Mega Edition and Jungle Cup: Great League Edition",
+    "notesEn": []
+   },
+   {
+    "name": "메가 라티아스 메가 레이드",
+    "type": "raid-battles",
+    "typeKo": "메가 레이드",
+    "start": "2027-01-13 06:00",
+    "end": "2027-01-19 22:00",
+    "startDate": "2027-01-13",
+    "endDate": "2027-01-19",
+    "notes": [],
+    "link": "https://leekduck.com/events/mega-latias-in-mega-raids-january-2027/",
+    "typeEn": "Raid Battles",
+    "nameEn": "Mega Latias in Mega Raids",
+    "notesEn": []
+   },
+   {
+    "name": "메가 라티아스 레이드 아워",
+    "type": "raid-hour",
+    "typeKo": "레이드 아워",
+    "start": "2027-01-13 18:00",
+    "end": "2027-01-13 19:00",
+    "startDate": "2027-01-13",
+    "endDate": "2027-01-13",
+    "notes": [],
+    "link": "https://leekduck.com/events/raidhour20270113/",
+    "typeEn": "Raid Hour",
+    "nameEn": "Mega Latias Raid Hour",
+    "notesEn": []
+   },
+   {
+    "name": "버섯꼬 스포트라이트 아워",
+    "type": "pokemon-spotlight-hour",
+    "typeKo": "스포트라이트 아워",
+    "start": "2027-01-14 18:00",
+    "end": "2027-01-14 19:00",
+    "startDate": "2027-01-14",
+    "endDate": "2027-01-14",
+    "notes": [
+     "포획 별의모래 2배"
+    ],
+    "link": "https://leekduck.com/events/pokemonspotlighthour2027-01-14/",
+    "typeEn": "Spotlight Hour",
+    "nameEn": "Shroomish Spotlight Hour",
+    "notesEn": [
+     "2× Catch Stardust"
+    ]
+   },
+   {
+    "name": "카르본 커뮤니티 데이",
+    "type": "community-day",
+    "typeKo": "커뮤니티 데이",
+    "start": "2027-01-16 14:00",
+    "end": "2027-01-16 17:00",
+    "startDate": "2027-01-16",
+    "endDate": "2027-01-16",
+    "notes": [
+     "대량 발생",
+     "포획 별의모래 3배 (14~17시)",
+     "포획 사탕 2배 (14~17시)",
+     "교환 별의모래 50% 할인 (14~21시)"
+    ],
+    "link": "https://leekduck.com/events/january-communityday2027/",
+    "typeEn": "Community Day",
+    "nameEn": "Charcadet Community Day",
+    "notesEn": [
+     "Increased Spawns",
+     "3× Catch Stardust (2–5 PM)",
+     "2× Catch Candy (2–5 PM)",
+     "50% less Stardust for trades (2–9 PM)"
+    ]
+   },
+   {
+    "name": "[보상] 거다이맥스 인텔리레온 배틀 데이",
+    "type": "max-battles",
+    "typeKo": "맥스 배틀 데이",
+    "start": "2027-01-17 14:00",
+    "end": "2027-01-17 17:00",
+    "startDate": "2027-01-17",
+    "endDate": "2027-01-17",
+    "notes": [],
+    "link": "https://leekduck.com/events/gigantamax-inteleon-max-battle-day-makeup/",
+    "typeEn": "Max Battle Day",
+    "nameEn": "[Makeup] Gigantamax Inteleon Max Battle Day",
+    "notesEn": []
+   },
+   {
+    "name": "맥스 먼데이: 다이맥스 시마사리",
+    "type": "max-mondays",
+    "typeKo": "맥스 먼데이",
+    "start": "2027-01-18 06:00",
+    "end": "2027-01-18 21:00",
+    "startDate": "2027-01-18",
+    "endDate": "2027-01-18",
+    "notes": [],
+    "link": "https://leekduck.com/events/max-mondays-2027-01-18/",
+    "typeEn": "Max Monday",
+    "nameEn": "Dynamax Mareanie during Max Monday",
+    "notesEn": []
+   },
+   {
+    "name": "낚시 이벤트 (Gone Fishing)",
+    "type": "event",
+    "typeKo": "이벤트",
+    "start": "2027-01-19 10:00",
+    "end": "2027-01-25 20:00",
+    "startDate": "2027-01-19",
+    "endDate": "2027-01-25",
+    "notes": [
+     "약어리 첫 등장",
+     "색이 다른 싸리용 첫 등장"
+    ],
+    "link": "https://leekduck.com/events/gone-fishing-2027/",
+    "typeEn": "Event",
+    "nameEn": "Gone Fishing",
+    "notesEn": [
+     "Wishiwashi debut",
+     "Shiny Tatsugiri debut"
+    ]
+   },
+   {
+    "name": "마스터 메가 · 마스터리그",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "start": "2027-01-20 06:00",
+    "end": "2027-01-27 06:00",
+    "startDate": "2027-01-20",
+    "endDate": "2027-01-27",
+    "notes": [
+     "승리 보상 별의모래 4배"
+    ],
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_master-league/",
+    "typeEn": "GO Battle League",
+    "nameEn": "Master League: Mega Edition and Master League",
+    "notesEn": [
+     "4× Stardust from win rewards"
+    ]
+   },
+   {
+    "name": "메가 입치트 메가 레이드",
+    "type": "raid-battles",
+    "typeKo": "메가 레이드",
+    "start": "2027-01-20 06:00",
+    "end": "2027-01-26 22:00",
+    "startDate": "2027-01-20",
+    "endDate": "2027-01-26",
+    "notes": [],
+    "link": "https://leekduck.com/events/mega-mawile-in-mega-raids-january-2027/",
+    "typeEn": "Raid Battles",
+    "nameEn": "Mega Mawile in Mega Raids",
+    "notesEn": []
+   },
+   {
+    "name": "라이코·앤테이·스이쿤 전설 레이드",
+    "type": "raid-battles",
+    "typeKo": "5성 레이드",
+    "start": "2027-01-20 06:00",
+    "end": "2027-01-26 22:00",
+    "startDate": "2027-01-20",
+    "endDate": "2027-01-26",
+    "notes": [],
+    "link": "https://leekduck.com/events/raikou-entei-suicune-in-5-star-raid-battles-january-2027/",
+    "typeEn": "Raid Battles",
+    "nameEn": "Raikou, Entei, and Suicune in 5-star Raid Battles",
+    "notesEn": []
+   },
+   {
+    "name": "라이코·앤테이·스이쿤 레이드 아워",
+    "type": "raid-hour",
+    "typeKo": "레이드 아워",
+    "start": "2027-01-20 18:00",
+    "end": "2027-01-20 19:00",
+    "startDate": "2027-01-20",
+    "endDate": "2027-01-20",
+    "notes": [],
+    "link": "https://leekduck.com/events/raidhour20270120/",
+    "typeEn": "Raid Hour",
+    "nameEn": "Raikou, Entei, and Suicune Raid Hour",
+    "notesEn": []
+   },
+   {
+    "name": "콘치·총어·형광어 스포트라이트 아워",
+    "type": "pokemon-spotlight-hour",
+    "typeKo": "스포트라이트 아워",
+    "start": "2027-01-21 18:00",
+    "end": "2027-01-21 19:00",
+    "startDate": "2027-01-21",
+    "endDate": "2027-01-21",
+    "notes": [
+     "진화 XP 2배"
+    ],
+    "link": "https://leekduck.com/events/pokemonspotlighthour2027-01-21/",
+    "typeEn": "Spotlight Hour",
+    "nameEn": "Goldeen, Remoraid, and Finneon Spotlight Hour",
+    "notesEn": [
+     "2× Evolution XP"
+    ]
+   },
+   {
+    "name": "거다이맥스 스트린더 배틀 데이",
+    "type": "max-battles",
+    "typeKo": "맥스 배틀 데이",
+    "start": "2027-01-23 14:00",
+    "end": "2027-01-23 17:00",
+    "startDate": "2027-01-23",
+    "endDate": "2027-01-23",
+    "notes": [],
+    "link": "https://leekduck.com/events/gigantamax-toxtricity-max-battle-day-2027/",
+    "typeEn": "Max Battle Day",
+    "nameEn": "Gigantamax Toxtricity Max Battle Day",
+    "notesEn": []
+   },
+   {
+    "name": "맥스 먼데이: 다이맥스 톱치",
+    "type": "max-mondays",
+    "typeKo": "맥스 먼데이",
+    "start": "2027-01-25 06:00",
+    "end": "2027-01-25 21:00",
+    "startDate": "2027-01-25",
+    "endDate": "2027-01-25",
+    "notes": [],
+    "link": "https://leekduck.com/events/max-mondays-2027-01-25/",
+    "typeEn": "Max Monday",
+    "nameEn": "Dynamax Trapinch during Max Monday",
+    "notesEn": []
+   },
+   {
+    "name": "선택형 리서치: 꿈꾸는 목적지 (1/26)",
+    "type": "choose-your-path",
+    "typeKo": "시간제한 리서치",
+    "start": "2027-01-26 10:00",
+    "end": "2027-02-01 20:00",
+    "startDate": "2027-01-26",
+    "endDate": "2027-02-01",
+    "notes": [],
+    "link": "https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-26/",
+    "typeEn": "Event",
+    "nameEn": "Choose Your Path: Daydream Destinations (January 26, 2027)",
+    "notesEn": []
+   },
+   {
+    "name": "슈퍼·하이퍼·마스터 메가 에디션",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "start": "2027-01-27 06:00",
+    "end": "2027-02-03 06:00",
+    "startDate": "2027-01-27",
+    "endDate": "2027-02-03",
+    "notes": [],
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-3/",
+    "typeEn": "GO Battle League",
+    "nameEn": "Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition",
+    "notesEn": []
+   },
+   {
+    "name": "메가 강철톤 메가 레이드",
+    "type": "raid-battles",
+    "typeKo": "메가 레이드",
+    "start": "2027-01-27 06:00",
+    "end": "2027-02-02 22:00",
+    "startDate": "2027-01-27",
+    "endDate": "2027-02-02",
+    "notes": [],
+    "link": "https://leekduck.com/events/mega-steelix-in-mega-raids-january-2027/",
+    "typeEn": "Raid Battles",
+    "nameEn": "Mega Steelix in Mega Raids",
+    "notesEn": []
+   },
+   {
+    "name": "레시라무 전설 레이드",
+    "type": "raid-battles",
+    "typeKo": "5성 레이드",
+    "start": "2027-01-27 06:00",
+    "end": "2027-02-02 22:00",
+    "startDate": "2027-01-27",
+    "endDate": "2027-02-02",
+    "notes": [],
+    "link": "https://leekduck.com/events/reshiram-in-5-star-raid-battles-january-2027/",
+    "typeEn": "Raid Battles",
+    "nameEn": "Reshiram in 5-star Raid Battles",
+    "notesEn": []
+   },
+   {
+    "name": "레시라무 레이드 아워",
+    "type": "raid-hour",
+    "typeKo": "레이드 아워",
+    "start": "2027-01-27 18:00",
+    "end": "2027-01-27 19:00",
+    "startDate": "2027-01-27",
+    "endDate": "2027-01-27",
+    "notes": [],
+    "link": "https://leekduck.com/events/raidhour20270127/",
+    "typeEn": "Raid Hour",
+    "nameEn": "Reshiram Raid Hour",
+    "notesEn": []
+   },
+   {
+    "name": "스컹뿡 스포트라이트 아워",
+    "type": "pokemon-spotlight-hour",
+    "typeKo": "스포트라이트 아워",
+    "start": "2027-01-28 18:00",
+    "end": "2027-01-28 19:00",
+    "startDate": "2027-01-28",
+    "endDate": "2027-01-28",
+    "notes": [
+     "포획 XP 2배"
+    ],
+    "link": "https://leekduck.com/events/pokemonspotlighthour2027-01-28/",
+    "typeEn": "Spotlight Hour",
+    "nameEn": "Stunky Spotlight Hour",
+    "notesEn": [
+     "2× Catch XP"
+    ]
+   },
+   {
+    "name": "슈퍼 메가 레이드 데이",
+    "type": "raid-day",
+    "typeKo": "레이드 데이",
+    "start": "2027-01-30 14:00",
+    "end": "2027-01-30 17:00",
+    "startDate": "2027-01-30",
+    "endDate": "2027-01-30",
+    "notes": [],
+    "link": "https://leekduck.com/events/super-mega-raid-day-january-30-2027/",
+    "typeEn": "Raid Day",
+    "nameEn": "Super Mega Raid Day",
+    "notesEn": []
+   },
+   {
+    "name": "슈퍼 메가 · 마스터리그",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "start": "2027-02-03 06:00",
+    "end": "2027-02-10 06:00",
+    "startDate": "2027-02-03",
+    "endDate": "2027-02-10",
+    "notes": [],
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_master-league/",
+    "typeEn": "GO Battle League",
+    "nameEn": "Great League: Mega Edition and Master League",
+    "notesEn": []
+   },
+   {
+    "name": "2월 커뮤니티 데이",
+    "type": "community-day",
+    "typeKo": "커뮤니티 데이",
+    "start": "2027-02-06 14:00",
+    "end": "2027-02-06 17:00",
+    "startDate": "2027-02-06",
+    "endDate": "2027-02-06",
+    "notes": [],
+    "link": "https://leekduck.com/events/february-communityday2027/",
+    "typeEn": "Community Day",
+    "nameEn": "February Community Day",
+    "notesEn": []
+   },
+   {
+    "name": "하이퍼 메가 · 러브컵 · EUIC컵",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "start": "2027-02-10 06:00",
+    "end": "2027-02-17 06:00",
+    "startDate": "2027-02-10",
+    "endDate": "2027-02-17",
+    "notes": [],
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_ultra-league-mega-edition_love-cup-great-league-edition_2027-go-euic-cup/",
+    "typeEn": "GO Battle League",
+    "nameEn": "Ultra League: Mega Edition, Love Cup: Great League Edition, and 2027 GO EUIC Cup",
+    "notesEn": []
+   },
+   {
+    "name": "레이드 데이",
+    "type": "raid-day",
+    "typeKo": "레이드 데이",
+    "start": "2027-02-13 14:00",
+    "end": "2027-02-13 17:00",
+    "startDate": "2027-02-13",
+    "endDate": "2027-02-13",
+    "notes": [],
+    "link": "https://leekduck.com/events/raid-day-february-2027/",
+    "typeEn": "Raid Day",
+    "nameEn": "Raid Day",
+    "notesEn": []
+   },
+   {
+    "name": "선택형 리서치: 꿈꾸는 목적지 (2/16)",
+    "type": "choose-your-path",
+    "typeKo": "시간제한 리서치",
+    "start": "2027-02-16 10:00",
+    "end": "2027-02-21 20:00",
+    "startDate": "2027-02-16",
+    "endDate": "2027-02-21",
+    "notes": [],
+    "link": "https://leekduck.com/events/choose-your-path-daydream-destinations-2027-02-16/",
+    "typeEn": "Event",
+    "nameEn": "Choose Your Path: Daydream Destinations (February 16, 2027)",
+    "notesEn": []
+   },
+   {
+    "name": "마스터 메가 · 캐치컵 · EUIC컵",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "start": "2027-02-17 06:00",
+    "end": "2027-02-24 06:00",
+    "startDate": "2027-02-17",
+    "endDate": "2027-02-24",
+    "notes": [],
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-great-league-edition_2027-go-euic-cup/",
+    "typeEn": "GO Battle League",
+    "nameEn": "Master League: Mega Edition, Mega Catch Cup: Great League Edition, and 2027 GO EUIC Cup",
+    "notesEn": []
+   },
+   {
+    "name": "GO 투어: 알로라 (가오슝)",
+    "type": "pokemon-go-tour",
+    "typeKo": "GO 투어",
+    "start": "2027-02-19 10:00",
+    "end": "2027-02-21 18:00",
+    "startDate": "2027-02-19",
+    "endDate": "2027-02-21",
+    "notes": [
+     "타입:널 첫 등장 (실버디로 진화 가능)",
+     "타입:널 5성 레이드 · 색이 다른 모습 등장"
+    ],
+    "link": "https://leekduck.com/events/pokemon-go-tour-alola-kaohsiung-2027/",
+    "typeEn": "Event",
+    "nameEn": "Pokémon GO Tour: Alola - Kaohsiung 2027",
+    "notesEn": [
+     "Type: Null debut (evolves into Silvally)",
+     "Type: Null in 5-star raids, Shiny available"
+    ]
+   },
+   {
+    "name": "GO 투어: 알로라 울트라 나이트 (가오슝)",
+    "type": "pokemon-go-tour",
+    "typeKo": "GO 투어",
+    "start": "2027-02-19 18:00",
+    "end": "2027-02-21 20:00",
+    "startDate": "2027-02-19",
+    "endDate": "2027-02-21",
+    "notes": [
+     "레이드 완료 시 XP 5,000 추가",
+     "포획 사탕 2배"
+    ],
+    "link": "https://leekduck.com/events/ultra-night-pokemon-go-tour-alola-kaohsiung-2027/",
+    "typeEn": "Event",
+    "nameEn": "Ultra Night at Pokémon GO Tour: Alola - Kaohsiung 2027",
+    "notesEn": [
+     "5,000 additional XP from completed raids",
+     "2× Candy for catching Pokémon"
+    ]
+   },
+   {
+    "name": "GO 투어: 알로라",
+    "type": "go-tour",
+    "typeKo": "GO 투어",
+    "start": "2027-02-19 10:00",
+    "end": "2027-02-28 18:00",
+    "startDate": "2027-02-19",
+    "endDate": "2027-02-28",
+    "notes": [
+     "타입:널 · 실버디 첫 등장",
+     "타입:널 5성 레이드"
+    ],
+    "link": "https://pogomate.com/ko/events/pokemon-go-tour-2027-save-the-date",
+    "typeEn": "GO Tour",
+    "nameEn": "Pokémon GO Tour: Alola",
+    "notesEn": [
+     "Type: Null & Silvally debut",
+     "Type: Null in 5-star raids"
+    ]
+   },
+   {
+    "name": "GO 투어: 알로라 (LA)",
+    "type": "pokemon-go-tour",
+    "typeKo": "GO 투어",
+    "start": "2027-02-20 02:00",
+    "end": "2027-02-22 10:00",
+    "startDate": "2027-02-20",
+    "endDate": "2027-02-22",
+    "notes": [
+     "타입:널 첫 등장 (실버디로 진화 가능)",
+     "타입:널 5성 레이드 · 색이 다른 모습 등장"
+    ],
+    "link": "https://leekduck.com/events/pokemon-go-tour-alola-los-angeles-2027/",
+    "typeEn": "Event",
+    "nameEn": "Pokémon GO Tour: Alola - Los Angeles 2027",
+    "notesEn": [
+     "Type: Null debut (evolves into Silvally)",
+     "Type: Null in 5-star raids, Shiny available"
+    ]
+   },
+   {
+    "name": "GO 투어: 알로라 울트라 나이트 (LA)",
+    "type": "pokemon-go-tour",
+    "typeKo": "GO 투어",
+    "start": "2027-02-20 11:00",
+    "end": "2027-02-22 13:00",
+    "startDate": "2027-02-20",
+    "endDate": "2027-02-22",
+    "notes": [],
+    "link": "https://leekduck.com/events/ultra-night-pokemon-go-tour-alola-los-angeles-2027/",
+    "typeEn": "Event",
+    "nameEn": "Ultra Night at Pokémon GO Tour: Alola - Los Angeles 2027",
+    "notesEn": []
+   },
+   {
+    "name": "슈퍼·하이퍼·마스터 메가 · 캐치컵",
+    "type": "go-battle-league",
+    "typeKo": "GO 배틀리그",
+    "start": "2027-02-24 06:00",
+    "end": "2027-03-03 06:00",
+    "startDate": "2027-02-24",
+    "endDate": "2027-03-03",
+    "notes": [],
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition/",
+    "typeEn": "GO Battle League",
+    "nameEn": "Great League: Mega Edition, Ultra League: Mega Edition, Master League: Mega Edition, and Mega Catch Cup: Great League Edition",
+    "notesEn": []
+   },
+   {
+    "name": "GO 투어: 알로라 (글로벌)",
+    "type": "pokemon-go-tour",
+    "typeKo": "GO 투어",
+    "start": "2027-02-27 10:00",
+    "end": "2027-02-28 18:00",
+    "startDate": "2027-02-27",
+    "endDate": "2027-02-28",
+    "notes": [],
+    "link": "https://leekduck.com/events/pokemon-go-tour-alola-global-2027/",
+    "typeEn": "Event",
+    "nameEn": "Pokémon GO Tour: Alola - Global 2027",
+    "notesEn": []
+   },
+   {
+    "name": "메테노 샤워: 물병자리 에타 유성우",
+    "type": "event",
+    "typeKo": "이벤트",
+    "start": "2027-05-03 17:00",
+    "end": "2027-05-08 23:59",
+    "startDate": "2027-05-03",
+    "endDate": "2027-05-08",
+    "notes": [],
+    "link": "https://leekduck.com/events/minior-showers-eta-aquariids-2027/",
+    "typeEn": "Event",
+    "nameEn": "Minior Showers: Eta Aquariids 2027",
+    "notesEn": []
+   },
+   {
+    "name": "메테노 샤워: 물병자리 델타 유성우",
+    "type": "event",
+    "typeKo": "이벤트",
+    "start": "2027-07-28 17:00",
+    "end": "2027-08-02 23:59",
+    "startDate": "2027-07-28",
+    "endDate": "2027-08-02",
+    "notes": [],
+    "link": "https://leekduck.com/events/minior-showers-southern-delta-aquariids-2027/",
+    "typeEn": "Event",
+    "nameEn": "Minior Showers: Southern Delta Aquariids 2027",
+    "notesEn": []
+   },
+   {
+    "name": "메테노 샤워: 페르세우스 유성우",
+    "type": "event",
+    "typeKo": "이벤트",
+    "start": "2027-08-10 17:00",
+    "end": "2027-08-15 23:59",
+    "startDate": "2027-08-10",
+    "endDate": "2027-08-15",
+    "notes": [],
+    "link": "https://leekduck.com/events/minior-showers-perseids-2027/",
+    "typeEn": "Event",
+    "nameEn": "Minior Showers: Perseids 2027",
+    "notesEn": []
+   },
+   {
+    "name": "딜리버드 스포트라이트 아워",
+    "type": "pokemon-spotlight-hour",
+    "typeKo": "스포트라이트 아워",
+    "start": "2026-12-24 18:00",
+    "end": "2026-12-24 19:00",
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-24",
+    "notes": [
+     "포획 XP 2배"
+    ],
+    "link": "https://leekduck.com/events/pokemonspotlighthour2026-12-24/",
+    "typeEn": "Spotlight Hour",
+    "nameEn": "Delibird Spotlight Hour",
+    "notesEn": [
+     "2× Catch XP"
+    ]
+   }
+  ]
+ }
+}

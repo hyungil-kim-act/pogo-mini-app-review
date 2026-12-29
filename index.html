@@ -1,0 +1,3201 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>슈퍼리그 개체 순위</title>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F6;
+  --text: #111214;
+  --quiet: #6B7078;
+  --faint: #9AA0A8;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #16A34A;
+  --amber: #D97706;
+  --red: #DC2626;
+  --shadow-badge: #7C3AED;
+  --mega-badge: #DB2777;
+  --radius-card: 20px;
+  --radius-inner: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .08);
+    --text: #F4F5F7;
+    --quiet: #B0B5C0;
+    --faint: #777D8A;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #22C55E;
+    --amber: #F59E0B;
+    --red: #EF4444;
+    --shadow-badge: #A78BFA;
+    --mega-badge: #F472B6;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+body {
+  min-height: 100vh;
+  padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+}
+header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.title-group h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.title-group .sub {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--quiet);
+}
+
+/* Segmented League Switch */
+.league-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.league-btn {
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--quiet);
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.league-btn:active { transform: scale(.97); }
+.league-btn.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+
+.search-box {
+  position: relative;
+  margin-bottom: 10px;
+}
+.search-box input {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  padding: 0 44px 0 16px;
+  outline: none;
+}
+.search-box input::placeholder { color: var(--faint); }
+.search-box input:focus { box-shadow: 0 0 0 2px var(--key); }
+.search-clear {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--quiet);
+  font-size: 18px;
+  cursor: pointer;
+  display: none;
+}
+.search-clear.show { display: grid; place-items: center; }
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--quiet);
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.chip:active { transform: scale(.96); }
+.chip.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: 6px 0;
+  overflow: hidden;
+}
+.list-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px 8px;
+  font-size: 12.5px;
+  color: var(--quiet);
+}
+.poke-row {
+  width: 100%;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.poke-row:active {
+  background: var(--fill);
+  transform: scale(.99);
+}
+.rank-num {
+  width: 32px;
+  flex: 0 0 32px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--quiet);
+  text-align: right;
+}
+.rank-num.top { color: var(--text); }
+.sprite-thumb {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  border-radius: 12px;
+  background: var(--fill);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.poke-sprite {
+  display: block;
+  width: 44px;
+  height: 44px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+.poke-sprite.hero {
+  width: 70px;
+  height: 70px;
+}
+/* 그림이 도착하기 전에는 옅은 원을 보여 준다. 시트를 다 받으면 loadSheet가 s1-ok, s2-ok를 붙인다. s0은 아직 그림이 없는 포켓몬 */
+.poke-sprite.s0, .poke-sprite.s1, .poke-sprite.s2 {
+  background-image: radial-gradient(circle closest-side, var(--fill) 78%, transparent 82%);
+}
+.s1-ok .poke-sprite.s1, .s2-ok .poke-sprite.s2 {
+  background-size: var(--bs);
+  background-position: var(--bp);
+}
+.s1-ok .poke-sprite.s1 { background-image: var(--sheet-1); }
+.s2-ok .poke-sprite.s2 { background-image: var(--sheet-2); }
+.poke-main {
+  flex: 1;
+  min-width: 0;
+}
+.poke-name-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.poke-ko {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--fill);
+  color: var(--quiet);
+}
+.badge.shadow { color: var(--shadow-badge); }
+.badge.mega { color: var(--mega-badge); }
+.badge.xl { color: var(--amber); }
+.badge.etm {
+  color: #B45309;
+  background: color-mix(in srgb, #F59E0B 20%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .badge.etm {
+    color: #FCD34D;
+    background: rgb(251 191 36 / .18);
+  }
+}
+.poke-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--quiet);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.type-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  margin-right: 3px;
+  vertical-align: -2px;
+  flex: 0 0 13px;
+}
+.type-dot svg { width: 9px; height: 9px; display: block; }
+.poke-right {
+  flex: 0 0 auto;
+  text-align: right;
+}
+.poke-score {
+  font-size: 15px;
+  font-weight: 800;
+}
+.poke-best-iv {
+  font-size: 11px;
+  color: var(--quiet);
+  margin-top: 2px;
+}
+
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--quiet);
+  font-size: 14px;
+}
+
+/* Detail View */
+.detail-view {
+  display: none;
+  touch-action: pan-y;
+  overscroll-behavior-x: none;
+}
+.detail-view.show { display: block; }
+/* 본문 바깥 여백에서 시작한 스와이프도 상세 화면이 받게 하는 투명한 바탕 */
+.detail-view { isolation: isolate; }
+.detail-view::before { content: ''; position: fixed; inset: 0; z-index: -1; }
+html.detail-open { overscroll-behavior-x: none; }
+/* 상세가 닫히는 150ms 동안만 화면을 덮어, 그때 시작된 터치를 받는다 (상세와 함께 움직이지 않는다) */
+.swipe-guard { display: none; position: fixed; inset: 0; z-index: 70; touch-action: none; }
+.swipe-guard.show { display: block; }
+.list-view.hide { display: none; }
+
+.detail-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.nav-btn {
+  height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 700;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.nav-btn:active { transform: scale(.96); }
+.nav-title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.nav-title .ko {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.nav-title .en {
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+.hero-card {
+  background: #14181F url(_platform/backdrops/d2.jpg) center / cover;
+  color: #FFFFFF;
+  border-radius: var(--radius-card);
+  padding: 18px 20px 20px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.hero-sprite {
+  width: 74px;
+  height: 74px;
+  flex: 0 0 74px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / .14);
+  display: grid;
+  place-items: center;
+}
+.hero-card {
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: linear-gradient(125deg, #1E3A5F 0%, #0F5C59 100%);
+  color: #fff;
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-sprite {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / .12);
+  display: grid;
+  place-items: center;
+  flex: 0 0 56px;
+}
+.hero-sprite .poke-sprite.hero {
+  transform: scale(0.84);
+}
+.hero-mid {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+.hero-label {
+  width: 100%;
+  font-size: 11px;
+  color: rgb(255 255 255 / .70);
+  margin-bottom: 0;
+}
+.hero-rank {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.hero-rank span {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgb(255 255 255 / .68);
+}
+.hero-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .18);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  margin-top: 0;
+  display: inline-block;
+  align-self: center;
+}
+.hero-stats {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / .11);
+}
+.hero-stat {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  text-align: center;
+  flex: 1;
+  min-width: 0;
+}
+.hero-stat .k {
+  font-size: 10px;
+  color: rgb(255 255 255 / .66);
+  line-height: 1.1;
+}
+.hero-stat .v {
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.hero-subline {
+  display: none;
+}
+
+.section-card {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+.section-head span {
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+/* Evolution chain */
+.evo-chain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+.evo-chain::-webkit-scrollbar { display: none; }
+.evo-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 68px;
+  padding: 8px 10px;
+  border-radius: var(--radius-inner);
+  background: var(--fill);
+  text-align: center;
+  flex: 0 0 auto;
+}
+.evo-node.current {
+  box-shadow: inset 0 0 0 2px var(--key);
+}
+.evo-node img {
+  width: 44px;
+  height: 44px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.evo-node .ename {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.evo-arrow {
+  color: var(--quiet);
+  font-size: 16px;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.iv-row {
+  display: grid;
+  grid-template-columns: 44px 44px 1fr 44px 36px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.iv-row:last-child { margin-bottom: 0; }
+.iv-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--quiet);
+}
+.step-btn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: var(--fill);
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.step-btn:active { transform: scale(.93); }
+.iv-slider {
+  width: 100%;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fill);
+  outline: none;
+}
+.iv-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--key);
+  cursor: pointer;
+}
+.iv-val {
+  font-size: 18px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.opt-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.opt-chip {
+  height: 34px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.opt-chip.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+
+.save-btn {
+  width: 100%;
+  height: 46px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 14.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.save-btn:active { transform: scale(.98); }
+
+.top-row {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.top-row:active, .top-row.current {
+  background: var(--fill);
+}
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.top-r {
+  width: 28px;
+  font-weight: 800;
+  color: var(--quiet);
+}
+.top-iv { font-weight: 700; }
+.top-right {
+  font-size: 12.5px;
+  color: var(--quiet);
+  text-align: right;
+}
+
+.saved-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+}
+.saved-info { flex: 1; min-width: 0; }
+.saved-main { font-size: 14px; font-weight: 700; }
+.saved-sub { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+.del-btn {
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fill);
+  color: var(--red);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* PoGoMate-style 2-column Move Analysis */
+.moves-2col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  gap: 10px;
+  align-items: start;
+}
+@media (max-width: 380px) {
+  .moves-2col {
+    grid-template-columns: 1fr;
+  }
+}
+.move-col-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--quiet);
+  margin: 0 0 8px 2px;
+}
+.move-card {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 10px 11px;
+  margin-bottom: 8px;
+  border: 1.5px solid transparent;
+}
+.move-card:last-child { margin-bottom: 0; }
+.move-card.is-rec {
+  border-color: #2DD4BF;
+}
+@media (prefers-color-scheme: light) {
+  .move-card.is-rec {
+    border-color: #0D9488;
+  }
+}
+.mc-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.mc-type {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 22px;
+}
+.mc-type svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+.mc-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.mc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.m-pill {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  line-height: 1.3;
+}
+.m-pill.rec {
+  color: #0F766E;
+  background: color-mix(in srgb, #14B8A6 18%, transparent);
+}
+.m-pill.leg {
+  color: #B45309;
+  background: color-mix(in srgb, #F59E0B 20%, transparent);
+}
+.m-pill.stab {
+  color: #0369A1;
+  background: color-mix(in srgb, #38BDF8 18%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .m-pill.rec { color: #5EEAD4; background: rgb(45 212 191 / .18); }
+  .m-pill.leg { color: #FCD34D; background: rgb(251 191 36 / .18); }
+  .m-pill.stab { color: #7DD3FC; background: rgb(56 189 248 / .18); }
+}
+.mc-stats {
+  margin-top: 7px;
+  font-size: 11.5px;
+  color: var(--quiet);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  line-height: 1.35;
+}
+.mc-stats strong {
+  color: var(--text);
+  font-weight: 700;
+}
+.mc-stats .e-plus { color: #16A34A; font-weight: 700; }
+.mc-stats .e-cost { color: #DC2626; font-weight: 700; }
+.mc-stats .dpe-v { color: #0D9488; font-weight: 700; }
+@media (prefers-color-scheme: dark) {
+  .mc-stats .e-plus { color: #4ADE80; }
+  .mc-stats .e-cost { color: #F87171; }
+  .mc-stats .dpe-v { color: #5EEAD4; }
+}
+.mc-counts {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--quiet);
+}
+.mc-counts strong {
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.mc-buff {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #16A34A;
+}
+@media (prefers-color-scheme: dark) {
+  .mc-buff { color: #4ADE80; }
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(20px);
+  background: var(--key);
+  color: var(--on-key);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 50;
+}
+.lang-pill {
+  display: inline-flex;
+  background: var(--card);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--quiet);
+  font-size: 11px;
+  font-weight: 800;
+  font-family: inherit;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.lang-btn.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+.list-view header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+/* 2-Column Compact Pokémon Grid */
+#pokeList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  background: transparent;
+  padding: 0;
+}
+.poke-row {
+  content-visibility: auto;
+  contain-intrinsic-size: 62px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px;
+  background: var(--card);
+  border-radius: 14px;
+  border: 0;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+  min-width: 0;
+}
+.poke-row:active { transform: scale(.97); }
+.poke-row .poke-right { display: none; }
+.poke-row .rank-num {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font-size: 9.5px;
+  font-weight: 800;
+  min-width: auto;
+  width: auto;
+  color: var(--quiet);
+}
+.poke-row .rank-num.top { color: var(--key); }
+.poke-row { position: relative; padding-top: 18px; }
+.poke-row .sprite-thumb {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+}
+.poke-row .poke-ko {
+  font-size: 13px;
+  line-height: 1.2;
+}
+.poke-row .poke-sub {
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.poke-row .pill-tag {
+  font-size: 9px;
+  padding: 1px 4px;
+}
+.poke-row .empty-state { grid-column: 1 / -1; }
+#pokeList > .empty-state {
+  grid-column: 1 / -1;
+  background: var(--card);
+  border-radius: 14px;
+}
+/* Horizontal League Sub-Chips (Ultra / Master / Holiday Cup) */
+.league-picker {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 1px 8px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.league-picker::-webkit-scrollbar { display: none; }
+.lp-btn {
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--quiet);
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lp-btn.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+.hero-types {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+.hero-types .d-type-pill {
+  padding: 3px 9px 3px 4px;
+  font-size: 11px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.d-type-pills {
+  display: none;
+}
+.d-type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 3px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.d-type-pill svg {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+}
+.d-type-pill.sm {
+  padding: 2px 6px 2px 3px;
+  font-size: 10px;
+}
+.d-type-pill.sm svg {
+  width: 10px;
+  height: 10px;
+}
+.eff-group {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+.eff-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.eff-label.weak { color: #F87171; }
+.eff-label.resist { color: #34D399; }
+.eff-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.eff-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 9px 4px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--quiet);
+}
+.eff-chip .mc-type {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+.eff-chip .mc-type svg {
+  width: 11px;
+  height: 11px;
+}
+.eff-chip.is-dbl-weak { color: #EF4444; }
+.eff-chip.is-dbl-resist { color: #22C55E; }
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Events view — PoGoMate-style Monthly Calendar */
+.events-view { display: none; }
+.events-view.show { display: block; }
+.cal-wrap {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: 12px 8px 10px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px 10px;
+}
+.cal-month-btn {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cal-month-btn:active { transform: scale(.93); }
+.cal-title {
+  font-size: 16px;
+  font-weight: 800;
+}
+.cal-mode-row {
+  display: flex;
+  gap: 6px;
+  padding: 0 6px 10px;
+}
+.cal-mode-btn {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+.cal-mode-btn.active {
+  background: #F59E0B;
+  color: #111214;
+}
+.cal-dow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--quiet);
+  padding-bottom: 6px;
+}
+.cal-dow span:first-child { color: #EF4444; }
+.cal-dow span:last-child { color: #3B82F6; }
+.cal-week {
+  position: relative;
+  border-top: 1px solid color-mix(in srgb, var(--quiet) 14%, transparent);
+  min-height: 82px;
+  padding-bottom: 6px;
+}
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.cal-cell {
+  min-height: 24px;
+  padding: 4px 3px 2px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+  font-family: inherit;
+  position: relative;
+}
+.cal-cell.is-out { opacity: .35; }
+.cal-cell.is-sun .cal-dnum { color: #EF4444; }
+.cal-cell.is-sat .cal-dnum { color: #3B82F6; }
+.cal-dnum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.cal-cell.is-today .cal-dnum {
+  background: #FACC15;
+  color: #111214;
+  font-weight: 800;
+}
+.cal-cell.is-selected {
+  box-shadow: inset 0 0 0 1.5px var(--key);
+  border-radius: 8px;
+}
+.cal-bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: 3px;
+  column-gap: 1px;
+  padding: 0 1px;
+  margin-top: 1px;
+}
+.cal-bar {
+  height: 16px;
+  line-height: 16px;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  padding: 0 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+.cal-bar.t-event { background: #BE185D; }
+.cal-bar.t-spotlight { background: #7C3AED; }
+.cal-bar.t-raid { background: #DC2626; }
+.cal-bar.t-max { background: #C2410C; }
+.cal-bar.t-cd { background: #CA8A04; }
+.cal-bar.t-special { background: #0D9488; }
+.cal-bar.t-gbl { background: #4F46E5; }
+.cal-more-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding: 2px 3px 0;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--quiet);
+}
+/* Bottom Sheet Day Detail (PoGoMate style) */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / .56);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 60;
+}
+.sheet-backdrop.show { display: flex; }
+.sheet-panel {
+  width: 100%;
+  max-width: 720px;
+  max-height: 76vh;
+  background: var(--card);
+  border-radius: 24px 24px 0 0;
+  padding: 10px 18px calc(18px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -8px 28px rgb(0 0 0 / .22);
+}
+.sheet-grab {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--quiet) 35%, transparent);
+  margin: 0 auto 12px;
+  flex: 0 0 auto;
+}
+.sheet-head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--quiet) 14%, transparent);
+  flex: 0 0 auto;
+}
+.sheet-date {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.sheet-count {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.sheet-body {
+  overflow-y: auto;
+  flex: 1 1 auto;
+  padding: 6px 0;
+  -webkit-overflow-scrolling: touch;
+}
+.sh-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--quiet) 11%, transparent);
+}
+.sh-row:last-child { border-bottom: 0; }
+.sh-bar {
+  width: 4px;
+  border-radius: 999px;
+  flex: 0 0 4px;
+  background: #BE185D;
+}
+.sh-bar.t-event { background: #BE185D; }
+.sh-bar.t-spotlight { background: #7C3AED; }
+.sh-bar.t-raid { background: #DC2626; }
+.sh-bar.t-max { background: #EA580C; }
+.sh-bar.t-cd { background: #CA8A04; }
+.sh-bar.t-special { background: #0D9488; }
+.sh-bar.t-gbl { background: #4F46E5; }
+.sh-main {
+  flex: 1;
+  min-width: 0;
+}
+.sh-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+.sh-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  color: #FFFFFF;
+  background: #BE185D;
+}
+.sh-pill.t-event { background: #BE185D; }
+.sh-pill.t-spotlight { background: #7C3AED; }
+.sh-pill.t-raid { background: #DC2626; }
+.sh-pill.t-max { background: #EA580C; }
+.sh-pill.t-cd { background: #CA8A04; }
+.sh-pill.t-special { background: #0D9488; }
+.sh-pill.t-gbl { background: #4F46E5; }
+.sh-pill.sub {
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 16%, transparent);
+}
+.sh-name {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.sh-time {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--quiet);
+}
+.sh-notes {
+  margin: 6px 0 0;
+  padding-left: 15px;
+  font-size: 12px;
+  color: var(--quiet);
+  line-height: 1.4;
+}
+.sheet-close {
+  margin-top: 10px;
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.sheet-close:active { transform: scale(.98); }
+.ev-card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 13px 15px;
+  margin-bottom: 8px;
+}
+.ev-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.ev-badges {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.ev-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--fill);
+  color: var(--quiet);
+}
+.ev-tag.live {
+  color: #15803D;
+  background: color-mix(in srgb, #22C55E 16%, transparent);
+}
+.ev-tag.soon {
+  color: #0369A1;
+  background: color-mix(in srgb, #38BDF8 16%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .ev-tag.live { color: #4ADE80; background: rgb(34 197 94 / .18); }
+  .ev-tag.soon { color: #7DD3FC; background: rgb(56 189 248 / .18); }
+}
+.ev-dday {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.ev-name {
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.ev-date {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--quiet);
+}
+.ev-notes {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  font-size: 12px;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- LIST VIEW -->
+  <div id="listView" class="list-view">
+    <header>
+      <div class="title-group">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <svg width="26" height="26" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" style="flex:0 0 26px;display:block;">
+            <rect x="5" y="1" width="6" height="1" fill="#181A20"/>
+            <rect x="3" y="2" width="2" height="1" fill="#181A20"/><rect x="11" y="2" width="2" height="1" fill="#181A20"/>
+            <rect x="2" y="3" width="1" height="2" fill="#181A20"/><rect x="13" y="3" width="1" height="2" fill="#181A20"/>
+            <rect x="1" y="5" width="1" height="6" fill="#181A20"/><rect x="14" y="5" width="1" height="6" fill="#181A20"/>
+            <rect x="2" y="11" width="1" height="2" fill="#181A20"/><rect x="13" y="11" width="1" height="2" fill="#181A20"/>
+            <rect x="3" y="13" width="2" height="1" fill="#181A20"/><rect x="11" y="13" width="2" height="1" fill="#181A20"/>
+            <rect x="5" y="14" width="6" height="1" fill="#181A20"/>
+            <rect x="5" y="2" width="6" height="1" fill="#EF4444"/>
+            <rect x="3" y="3" width="10" height="2" fill="#EF4444"/>
+            <rect x="2" y="5" width="12" height="2" fill="#EF4444"/>
+            <rect x="4" y="3" width="2" height="1" fill="#FCA5A5"/><rect x="3" y="4" width="1" height="1" fill="#FCA5A5"/>
+            <rect x="2" y="9" width="12" height="2" fill="#FFFFFF"/>
+            <rect x="3" y="11" width="10" height="2" fill="#E5E7EB"/>
+            <rect x="5" y="13" width="6" height="1" fill="#CBD5E1"/>
+            <rect x="2" y="7" width="12" height="2" fill="#181A20"/>
+            <rect x="6" y="6" width="4" height="4" fill="#181A20"/>
+            <rect x="7" y="7" width="2" height="2" fill="#FFFFFF"/>
+          </svg>
+          <h1 id="appTitle">Pokemon Go</h1>
+        </div>
+        <p class="sub" id="subInfo">PvPoke 공식 순위 · CP 1500 이하 · 로딩 중…</p>
+      </div>
+      <div class="lang-pill" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="ko">KO</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <div class="league-seg" style="grid-template-columns:1fr 1fr;">
+      <button class="league-btn active" data-league="pvp">배틀 순위</button>
+      <button class="league-btn" data-league="events">이벤트 일정</button>
+    </div>
+
+    <div id="pvpPanel">
+    <div class="league-picker" id="leaguePicker">
+      <button class="lp-btn active" data-pvp="gl">슈퍼</button>
+      <button class="lp-btn" data-pvp="mega">슈퍼 메가</button>
+      <button class="lp-btn" data-pvp="ml">마스터</button>
+      <button class="lp-btn" data-pvp="ml_mega">마스터 메가</button>
+      <button class="lp-btn" data-pvp="holiday">홀리데이 컵</button>
+    </div>
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="포켓몬·전진화체 검색 (예: 물거미, 이브이, 악식킹)" autocomplete="off">
+      <button id="clearSearch" class="search-clear" aria-label="지우기">×</button>
+    </div>
+
+    <div class="chips" id="filterChips">
+      <button class="chip active" data-filter="all">전체</button>
+      <button class="chip" data-filter="saved">저장함</button>
+      <button class="chip" data-filter="megaonly" id="megaOnlyChip" style="display:none;">메가만</button>
+      <button class="chip" data-filter="normal">일반</button>
+      <button class="chip" data-filter="shadow">그림자</button>
+      <button class="chip" data-filter="legacy">레거시</button>
+      <button class="chip" data-filter="noxl" id="noXlChip">XL 제외</button>
+    </div>
+
+    <div class="list-meta">
+      <span id="listCount">0종</span>
+      <span>전진화체 이름으로도 검색돼요</span>
+    </div>
+
+    <div class="card" id="pokeList"></div>
+    </div>
+
+    <div id="eventsView" class="events-view">
+      <div class="cal-wrap">
+        <div class="cal-head">
+          <button id="calPrev" class="cal-month-btn" aria-label="이전 달">‹</button>
+          <div id="calMonthTitle" class="cal-title">2026년 12월 포켓몬고 일정</div>
+          <button id="calNext" class="cal-month-btn" aria-label="다음 달">›</button>
+        </div>
+        <div class="cal-mode-row">
+          <button class="cal-mode-btn active" data-evf="event">이벤트</button>
+          <button class="cal-mode-btn" data-evf="raid">레이드</button>
+          <button class="cal-mode-btn" data-evf="all">전체</button>
+        </div>
+        <div class="cal-dow">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div id="calGrid"></div>
+      </div>
+      <div id="dayHint" class="list-meta" style="padding:2px 6px 0;">
+        <span>날짜를 탭하면 상세 일정이 열려요</span>
+        <span id="calTotalLabel"></span>
+      </div>
+    </div>
+
+<div class="sheet-backdrop" id="daySheetBackdrop">
+  <div class="sheet-panel" id="daySheetPanel">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <div class="sheet-date" id="sheetDate">1월 2일 (토)</div>
+      <div class="sheet-count" id="sheetCount">이벤트 0개</div>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <button class="sheet-close" id="sheetClose">닫기</button>
+  </div>
+</div>
+  </div>
+
+  <div id="swipeGuard" class="swipe-guard" aria-hidden="true"></div>
+
+  <!-- DETAIL VIEW -->
+  <div id="detailView" class="detail-view">
+    <div class="detail-nav">
+      <button id="backBtn" class="nav-btn" aria-label="목록으로">← 목록</button>
+      <div class="nav-title">
+        <div class="ko" id="dKo">포켓몬</div>
+        <div class="en" id="dEn"></div>
+        <div class="d-type-pills" id="dTypePills"></div>
+      </div>
+      <button id="favBtn" class="nav-btn" aria-label="즐겨찾기">☆</button>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-top">
+        <div class="hero-sprite"><span id="hSprite" class="poke-sprite hero" aria-label=""></span></div>
+        <div class="hero-mid">
+          <div class="hero-label" id="hLeagueLabel">슈퍼리그 개체값 순위</div>
+          <div class="hero-rank" id="hRank">#1 <span>/ 4,096</span></div>
+          <div class="hero-pill" id="hPct">상위 0.0%</div>
+        </div>
+        <div class="hero-types" id="hTypes"></div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="k">완성 CP</div><div class="v" id="hCp">1500</div></div>
+        <div class="hero-stat"><div class="k">레벨</div><div class="v" id="hLv">20.0</div></div>
+        <div class="hero-stat"><div class="k">스탯 곱</div><div class="v" id="hSpPct">100%</div></div>
+        <div class="hero-stat"><div class="k">XL</div><div class="v" id="hXl">불필요</div></div>
+      </div>
+      <div class="hero-subline">
+        <span id="hRealStats">공격 0 · 방어 0 · HP 0</span>
+        <span id="hPvpRank">PvPoke #1</span>
+      </div>
+    </div>
+
+    <div class="section-card" id="evoCard">
+      <div class="section-head">
+        <h2>전 진화체 · 계통</h2>
+        <span id="evoSub"></span>
+      </div>
+      <div class="evo-chain" id="evoChain"></div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <h2>기술 분석 (추천 · 레거시)</h2>
+        <span id="dScore"></span>
+      </div>
+      <div id="movesList"></div>
+    </div>
+
+    <div class="section-card" id="effCard">
+      <div class="section-head">
+        <h2>타입 상성</h2>
+        <span id="effSub"></span>
+      </div>
+      <div id="effBody"></div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <h2>내 개체값 입력</h2>
+        <span id="ivSumLabel">합계 0/45</span>
+      </div>
+
+      <div class="iv-row">
+        <div class="iv-label">공격</div>
+        <button class="step-btn" data-stat="a" data-delta="-1">−</button>
+        <input class="iv-slider" id="sA" type="range" min="0" max="15" value="0">
+        <button class="step-btn" data-stat="a" data-delta="1">+</button>
+        <div class="iv-val" id="vA">0</div>
+      </div>
+      <div class="iv-row">
+        <div class="iv-label">방어</div>
+        <button class="step-btn" data-stat="d" data-delta="-1">−</button>
+        <input class="iv-slider" id="sD" type="range" min="0" max="15" value="15">
+        <button class="step-btn" data-stat="d" data-delta="1">+</button>
+        <div class="iv-val" id="vD">15</div>
+      </div>
+      <div class="iv-row">
+        <div class="iv-label">체력</div>
+        <button class="step-btn" data-stat="h" data-delta="-1">−</button>
+        <input class="iv-slider" id="sH" type="range" min="0" max="15" value="15">
+        <button class="step-btn" data-stat="h" data-delta="1">+</button>
+        <div class="iv-val" id="vH">15</div>
+      </div>
+
+      <div class="opt-row" id="floorChips">
+        <button class="opt-chip active" data-floor="0">전체 (0+)</button>
+        <button class="opt-chip" data-floor="1">교환 (1+)</button>
+        <button class="opt-chip" data-floor="6">그림자 (6+)</button>
+        <button class="opt-chip" data-floor="10">레이드 (10+)</button>
+      </div>
+      <div class="opt-row" id="lvChips">
+        <button class="opt-chip active" data-maxlv="50">Lv.50 기준</button>
+        <button class="opt-chip" data-maxlv="51">베스트 파트너 (Lv.51)</button>
+      </div>
+
+      <button class="save-btn" id="saveIvBtn">이 개체 저장하기</button>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <h2>최적 개체값 TOP 5</h2>
+        <span id="top5Hint">누르면 바로 적용</span>
+      </div>
+      <div id="top5List"></div>
+    </div>
+
+    <div class="section-card" id="savedCard" style="display:none;">
+      <div class="section-head">
+        <h2>내가 저장한 개체</h2>
+        <span id="savedCount">0개</span>
+      </div>
+      <div id="savedList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">저장했어요</div>
+
+<script src="cpm.js"></script>
+<script src="sprite-sheets.js"></script>
+<script src="data.js"></script>
+<script src="moves.js"></script>
+<script src="leagues.js"></script>
+<script src="events.js"></script>
+<script>
+(() => {
+  const TYPE_KO = {
+    normal:'노말', fire:'불꽃', water:'물', grass:'풀', electric:'전기',
+    ice:'얼음', fighting:'격투', poison:'독', ground:'땅', flying:'비행',
+    psychic:'에스퍼', bug:'벌레', rock:'바위', ghost:'고스트', dragon:'드래곤',
+    dark:'악', steel:'강철', fairy:'페어리'
+  };
+  const TYPE_ICON_PATHS = {
+    normal: '<circle cx="12" cy="12" r="5" fill="none" stroke="#fff" stroke-width="2.6"/>',
+    fire: '<path d="M12 3c1.5 3.5 5 5.5 5 9.5a5 5 0 0 1-10 0c0-2 .9-3.6 2-4.8-.1 1.4.6 2.2 1.4 2.2C11.2 9.9 10.7 6.3 12 3z" fill="#fff"/>',
+    water: '<path d="M12 3.5C12 3.5 6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-6-10.5-6-10.5z" fill="#fff"/>',
+    grass: '<path d="M18.5 5.5C13 5.5 7.5 8 6.5 14c-.3 1.8.8 3.6 2.6 4.2 5.8 1.6 9.4-4.2 9.4-12.7zM9 15l5-5" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>',
+    electric: '<path d="M13.5 2.5L6.5 13h5l-1 8.5 7-10.5h-5l1-8.5z" fill="#fff"/>',
+    ice: '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M12 7l-2.2-1.5M12 7l2.2-1.5M12 17l-2.2 1.5M12 17l2.2 1.5" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>',
+    fighting: '<path d="M7.5 10.5c-.8 0-1.5.7-1.5 1.5v2.2c0 2.9 2.4 5.3 5.3 5.3h1.9c2.7 0 4.8-2.2 4.8-4.8V9.2c0-.9-.7-1.7-1.6-1.7-.6 0-1.1.3-1.4.8-.3-.7-.9-1.2-1.7-1.2-.6 0-1.2.3-1.5.8-.3-.7-1-1.2-1.8-1.2-.9 0-1.6.7-1.6 1.6v2.2H7.5z" fill="#fff"/>',
+    poison: '<circle cx="12" cy="11" r="6" fill="#fff"/><circle cx="9.8" cy="10.2" r="1.4" fill="rgba(0,0,0,.45)"/><circle cx="14.2" cy="10.2" r="1.4" fill="rgba(0,0,0,.45)"/><rect x="9.5" y="16" width="5" height="3" rx="1" fill="#fff"/>',
+    ground: '<path d="M3 17.5L8.5 9l4 5.5 2.5-3.2L21 17.5H3z" fill="#fff"/>',
+    flying: '<path d="M20 7.2c-3.8-.3-7.8 1-11.2 3.2-1.8 1.2-3.3 2.5-4.4 3.8 1.6-.2 3.5-.6 5.4-1.3-.9.7-1.9 1.3-3 1.9 2.4-.1 4.8-.7 6.8-1.9-.6.5-1.3 1-2.1 1.4 2.7-.2 5.2-1.3 6.8-3.2 1-1.2 1.6-2.5 1.7-3.9z" fill="#fff"/>',
+    psychic: '<path d="M12 12m-2 0a2 2 0 1 0 4 0a4 4 0 1 0 -8 0a6.5 6.5 0 1 0 13 0" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>',
+    bug: '<ellipse cx="12" cy="13.5" rx="4.5" ry="5.5" fill="#fff"/><circle cx="12" cy="7.5" r="2.6" fill="#fff"/><path d="M6.5 11L4 9M17.5 11L20 9M6.5 15L4 16.5M17.5 15L20 16.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+    rock: '<path d="M5 17.5l2.5-8L12.5 5l6 2.5L20 14l-3.5 5H5v-1.5z" fill="#fff"/><path d="M12.5 5l1.5 6.5 6 2.5M14 11.5L9.5 14 5 17.5M14 11.5l2.5 7.5" fill="none" stroke="rgba(0,0,0,.38)" stroke-width="1.5" stroke-linejoin="round"/>',
+    ghost: '<path d="M12 4.5a6.5 6.5 0 0 0-6.5 6.5v7.5l2.6-2 2.2 2 1.7-1.6 1.7 1.6 2.2-2 2.6 2V11A6.5 6.5 0 0 0 12 4.5z" fill="#fff"/><circle cx="9.8" cy="11" r="1.3" fill="rgba(0,0,0,.45)"/><circle cx="14.2" cy="11" r="1.3" fill="rgba(0,0,0,.45)"/>',
+    dragon: '<path d="M13.6 3.2L10.3 7.1 7.6 8.6l-3.4 4.2 3.1-.3c1.6-.2 2.9.6 3.4 1.9-.9.6-2.1.7-3.4.3l-1.5-.5c1.1 3.7 4.4 6.2 8.2 6.2 4.3 0 7.6-3.1 7.6-7 0-3.4-2.5-6.2-5.9-6.8l-2.1-3.4zm-3.2 7.2l1.6-.8-.6 1.6-1-.8z" fill="#fff" fill-rule="evenodd"/>',
+    dark: '<path d="M15.8 5.2A7 7 0 1 0 18.8 16a5.6 5.6 0 1 1-3-10.8z" fill="#fff"/>',
+    steel: '<path d="M12 3.8l6.8 3.9v8.6L12 20.2l-6.8-3.9V7.7L12 3.8zm0 4.8a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z" fill="#fff" fill-rule="evenodd"/>',
+    fairy: '<path d="M12 2.8l2 5.9 5.9 2-5.9 2-2 5.9-2-5.9-5.9-2 5.9-2 2-5.9z" fill="#fff"/>'
+  };
+  function typeSvg(t) {
+    return `<svg viewBox="0 0 24 24" aria-hidden="true">${TYPE_ICON_PATHS[t] || TYPE_ICON_PATHS.normal}</svg>`;
+  }
+
+  const TYPE_COLOR = {
+    normal:'#9CA3AF', fire:'#F97316', water:'#3B82F6', grass:'#22C55E', electric:'#EAB308',
+    ice:'#06B6D4', fighting:'#DC2626', poison:'#9333EA', ground:'#D97706', flying:'#60A5FA',
+    psychic:'#EC4899', bug:'#84CC16', rock:'#A8A29E', ghost:'#6366F1', dragon:'#4F46E5',
+    dark:'#475569', steel:'#64748B', fairy:'#F472B6'
+  };
+
+  const CPM = window.POGO_CPM;
+  const DATA_GL = window.POGO_GL || [];
+  const DATA_MEGA_ONLY = window.POGO_MEGA_ONLY || [];
+  const MEGA_RANKS = window.POGO_MEGA_RANKS || [];
+  const EXTRA_LEAGUES = window.POGO_LEAGUE_RANKS || {};
+  const EVENTS = window.POGO_EVENTS || [];
+  const POKE_BY_ID = new Map();
+  for (const p of DATA_MEGA_ONLY) POKE_BY_ID.set(p.id, p);
+  for (const p of DATA_GL) if (!POKE_BY_ID.has(p.id)) POKE_BY_ID.set(p.id, p);
+  for (const p of (window.POGO_EXTRA_POOL || [])) if (!POKE_BY_ID.has(p.id)) POKE_BY_ID.set(p.id, p);
+
+  const builtExtra = new Map();
+  function getLeagueCap(lg) {
+    if (lg === 'ml' || lg === 'ml_mega') return 99999;
+    return 1500;
+  }
+  function getLeagueList(lg) {
+    if (lg === 'gl') return DATA_GL;
+    if (builtExtra.has(lg)) return builtExtra.get(lg);
+    const pairs = lg === 'mega' ? MEGA_RANKS : (EXTRA_LEAGUES[lg] || []);
+    const arr = [];
+    for (let i = 0; i < pairs.length; i++) {
+      const [sid, score] = pairs[i];
+      const base = POKE_BY_ID.get(sid);
+      if (!base) continue;
+      arr.push(Object.assign({}, base, { rank: i + 1, score }));
+    }
+    builtExtra.set(lg, arr);
+    return arr;
+  }
+  const GL_CAP = 1500;
+
+  // 저장소가 차단된 브라우저에서도 조회는 되도록 감싼다. 차단 시에는 화면을 닫을 때까지만 기억한다.
+  const store = (() => {
+    const mem = new Map();
+    let ls = null;
+    try { ls = window.localStorage; ls.getItem('pogo_lang'); } catch (e) { ls = null; }
+    return {
+      get(k) {
+        if (!ls) return mem.has(k) ? mem.get(k) : null;
+        try { return ls.getItem(k); } catch (e) { return null; }
+      },
+      // 기기에 남으면 'saved', 이번 방문 동안만 기억하면 'temp', 실패하면 ''
+      set(k, v) {
+        if (!ls) { mem.set(k, v); return 'temp'; }
+        try { ls.setItem(k, v); return 'saved'; } catch (e) { return ''; }
+      },
+      // 지웠으면 true
+      remove(k) {
+        if (!ls) return mem.delete(k);
+        try { ls.removeItem(k); return true; } catch (e) { return false; }
+      },
+      keys() {
+        if (!ls) return [...mem.keys()];
+        try { return Object.keys(ls); } catch (e) { return []; }
+      }
+    };
+  })();
+  function loadLang() {
+    let v = store.get('pogo_lang');
+    if (!v) { try { v = sessionStorage.getItem('pogo_lang'); } catch (e) {} } // 이전 버전 설정
+    return v === 'en' ? 'en' : 'ko';
+  }
+
+  let currentLeague = 'gl';
+  let currentFilter = 'all';
+  let currentEvFilter = 'event';
+  let currentLang = loadLang();
+  let listLimit = 100;
+  let calYear = Number(todayKstDate().slice(0, 4));
+  let calMonth = Number(todayKstDate().slice(5, 7)) - 1; // 0-indexed
+  let selectedDate = null;
+
+  const isEn = () => currentLang === 'en';
+  const pokeName = p => isEn() ? (p.en || p.ko) : p.ko;
+  const movesReady = () => !!(window.POGO_MOVES && window.POGO_LEARNSETS && window.POGO_RECS);
+  const learnset = p => (movesReady() && window.POGO_LEARNSETS[p.id]) || [[], [], []];
+  // 끝난 컵은 예전 추천을 유지하므로, 지금은 배울 수 없는 기술을 뺀다 (은혜갚기는 정화, 화풀이는 그림자 포켓몬만 쓴다)
+  const recMoves = p => {
+    const recs = (movesReady() && (window.POGO_RECS[currentLeague] || {})[p.id]) || [];
+    const [fast, charged] = learnset(p);
+    return recs.filter(id => fast.includes(id) || charged.includes(id) || (id === 'RETURN' && !p.sh) || (id === 'FRUSTRATION' && p.sh));
+  };
+  const movesFailText = () => isEn() ? 'Could not load move data' : '기술 정보를 불러오지 못했어요';
+  const retryText = () => isEn() ? 'Reload' : '다시 불러오기';
+  // moves.js를 받지 못했으면 레거시 필터를 끄고 목록 위에 다시 불러오기를 보여준다
+  function renderMovesStatus() {
+    const ok = movesReady();
+    const chip = document.querySelector('#filterChips [data-filter="legacy"]');
+    chip.disabled = !ok;
+    chip.style.opacity = ok ? '' : '.4';
+    const hint = document.querySelector('.list-meta span:nth-child(2)');
+    if (ok) {
+      hint.textContent = isEn() ? 'Search works for pre-evos too' : '전진화체 이름으로도 검색돼요';
+      return;
+    }
+    hint.textContent = `${movesFailText()} `;
+    const btn = document.createElement('button');
+    btn.textContent = retryText();
+    btn.style.cssText = 'border:0;background:none;padding:8px 0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;';
+    btn.onclick = reloadMoves;
+    hint.appendChild(btn);
+  }
+  let movesLoading = false;
+  function reloadMoves() {
+    if (movesLoading) return;
+    movesLoading = true;
+    const sc = document.createElement('script');
+    sc.src = `moves.js?retry=${Date.now()}`;
+    sc.onload = sc.onerror = () => {
+      movesLoading = false;
+      sc.remove();
+      if (!movesReady()) { showToast(movesFailText()); return; }
+      renderMovesStatus();
+      renderList();
+      if (currentPoke) renderDetail();
+    };
+    document.head.appendChild(sc);
+  }
+  const hasRecLegacy = p => {
+    const legacy = learnset(p)[2];
+    return recMoves(p).some(id => legacy.includes(id));
+  };
+  // 추천 노말어택으로 에너지를 모을 때 스페셜어택 1~5번째에 필요한 횟수
+  function fastCounts(cost, gain) {
+    if (!gain) return '';
+    const out = [];
+    let energy = 0;
+    for (let i = 0; i < 5; i++) {
+      const n = Math.max(0, Math.ceil((cost - energy) / gain));
+      out.push(n);
+      energy = Math.min(100, energy + n * gain) - cost; // 에너지는 100까지만 모인다
+    }
+    return out.join('-');
+  }
+  // 현재 리그의 추천을 앞에 두고 기술 카드 데이터를 만든다
+  function movesFor(p) {
+    const MOVES = window.POGO_MOVES;
+    const [fast, charged, legacy] = learnset(p);
+    const recs = recMoves(p), recFast = recs.find(id => fast.includes(id)), recCharged = recs.filter(id => id !== recFast);
+    const gain = recFast && MOVES[recFast] ? MOVES[recFast].e : 0;
+    const build = (rec, ids) => [...new Set([...rec, ...ids])].filter(id => MOVES[id]).map(id => {
+      const m = MOVES[id];
+      const stab = p.types.includes(m.t);
+      return Object.assign({}, m, { stab, rec: rec.includes(id), leg: legacy.includes(id) });
+    });
+    return {
+      fms: build(recFast ? [recFast] : [], fast),
+      cms: build(recCharged, charged).map(m => Object.assign(m, {
+        dpe: Math.round((m.p / m.e) * (m.stab ? 1.2 : 1) * 100) / 100,
+        cnt: fastCounts(m.e, gain)
+      }))
+    };
+  }
+  const typeLabel = t => isEn() ? (t.charAt(0).toUpperCase() + t.slice(1)) : (TYPE_KO[t] || t);
+  function applyLangUI() {
+    document.documentElement.lang = currentLang;
+    document.title = isEn() ? 'Pokemon Go PvP IV Ranks' : '슈퍼리그 개체 순위';
+    const ariaMap = isEn()
+      ? { clearSearch: 'Clear search', calPrev: 'Previous month', calNext: 'Next month', backBtn: 'Back to list', favBtn: 'Favorite' }
+      : { clearSearch: '지우기', calPrev: '이전 달', calNext: '다음 달', backBtn: '목록으로', favBtn: '즐겨찾기' };
+    for (const id in ariaMap) $(id).setAttribute('aria-label', ariaMap[id]);
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+    if ($('appTitle')) $('appTitle').textContent = 'Pokemon Go';
+    const lBtns = document.querySelectorAll('.league-btn');
+    if (lBtns[0]) lBtns[0].textContent = isEn() ? 'PvP Ranks' : '배틀 순위';
+    if (lBtns[1]) lBtns[1].textContent = isEn() ? 'Events' : '이벤트 일정';
+    const lpMap = isEn()
+      ? { gl: 'Great', mega: 'GL Mega', ml: 'Master', ml_mega: 'ML Mega', holiday: 'Holiday Cup' }
+      : { gl: '슈퍼', mega: '슈퍼 메가', ml: '마스터', ml_mega: '마스터 메가', holiday: '홀리데이 컵' };
+    document.querySelectorAll('.lp-btn').forEach(b => { if (lpMap[b.dataset.pvp]) b.textContent = lpMap[b.dataset.pvp]; });
+    if ($('searchInput')) $('searchInput').placeholder = isEn() ? 'Search Pokémon or pre-evo...' : '포켓몬·전진화체 검색 (예: 물거미, 이브이, 악식킹)';
+    const fcMap = isEn()
+      ? { all: 'All', saved: 'Saved', megaonly: 'Mega', normal: 'Normal', shadow: 'Shadow', legacy: 'Legacy', noxl: 'No XL' }
+      : { all: '전체', saved: '저장함', megaonly: '메가만', normal: '일반', shadow: '그림자', legacy: '레거시', noxl: 'XL 제외' };
+    document.querySelectorAll('#filterChips .chip').forEach(b => { if (fcMap[b.dataset.filter]) b.textContent = fcMap[b.dataset.filter]; });
+    const evMap = isEn()
+      ? { event: 'Events', raid: 'Raids', all: 'All' }
+      : { event: '이벤트', raid: '레이드', all: '전체' };
+    document.querySelectorAll('.cal-mode-btn').forEach(b => { if (evMap[b.dataset.evf]) b.textContent = evMap[b.dataset.evf]; });
+    const dows = isEn() ? ['S', 'M', 'T', 'W', 'T', 'F', 'S'] : ['일', '월', '화', '수', '목', '금', '토'];
+    document.querySelectorAll('.cal-dow span').forEach((sp, i) => { sp.textContent = dows[i]; });
+    if ($('sheetClose')) $('sheetClose').textContent = isEn() ? 'Close' : '닫기';
+    const hintSpan = document.querySelector('#dayHint span:first-child');
+    if (hintSpan) hintSpan.textContent = isEn() ? 'Tap any date for event details' : '날짜를 탭하면 상세 일정이 열려요';
+    renderMovesStatus();
+  }
+  let searchQuery = '';
+  let searchTimer = null;
+  let currentPoke = null;
+  let ivA = 0, ivD = 15, ivH = 15;
+  let ivFloor = 0;
+  let maxLv = 50;
+  let listDirty = false;
+  let listScrollY = 0;
+  const rankCache = new Map();
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`); // 데이터의 글자를 태그가 아닌 글자로 넣는다
+  function activeData() { return getLeagueList(currentLeague); }
+
+  // 스프라이트는 두 장이다 (sprite-sheets.js). 첫 장에 각 리그 상위 포켓몬이 있고, 둘째 장은 이어서 받는다.
+  // 둘째 장 그림이 필요한 화면을 그리면 기다리지 않고 바로 받는다.
+  const SHEETS = window.POGO_SPRITE_SHEETS || [];
+  const sheetImgs = [];
+  function loadSheet(i, retry) {
+    if (!SHEETS[i] || (sheetImgs[i] && !retry)) return;
+    const img = sheetImgs[i] = new Image();
+    img.onload = () => {
+      loadSheet(i + 1);
+      const show = () => {
+        const root = document.documentElement;
+        root.style.setProperty(`--sheet-${i + 1}`, `url("${img.src}")`);
+        root.classList.add(`s${i + 1}-ok`);
+      };
+      img.decode ? img.decode().then(show, show) : show();
+    };
+    img.onerror = () => {
+      loadSheet(i + 1);
+      if (!retry) setTimeout(() => loadSheet(i, true), 1500); // 한 번만 다시 받는다
+    };
+    img.src = SHEETS[i].file + (retry ? `?retry=${Date.now()}` : '');
+  }
+  function setSprite(el, dex, sid) {
+    const baseSid = sid ? sid.replace(/_shadow$/, '') : '';
+    const forms = window.POGO_FORM_SPRITE_MAP || {};
+    const pos = baseSid in forms ? forms[baseSid] : (window.POGO_SPRITE_MAP || {})[dex];
+    el.classList.remove('s0', 's1', 's2');
+    el.removeAttribute('style');
+    if (pos === undefined || pos < 0) { el.classList.add('s0'); return; } // 그림이 없으면 자리 표시만 남긴다 (데이터 갱신이 -1로 적는다)
+    const i = SHEETS.length > 1 && pos >= SHEETS[1].start ? 1 : 0;
+    const { cols, rows, start } = SHEETS[i];
+    const cell = pos - start;
+    const xPct = (cell % cols) / (cols - 1) * 100;
+    const yPct = Math.floor(cell / cols) / (rows - 1) * 100;
+    el.classList.add(`s${i + 1}`);
+    el.setAttribute('style', `--bs:${cols * 100}% ${rows * 100}%;--bp:${xPct.toFixed(4)}% ${yPct.toFixed(4)}%;`);
+    loadSheet(i);
+  }
+  function spriteHtml(dex, cls = '', sid = '') {
+    const el = document.createElement('span');
+    el.className = `poke-sprite ${cls}`;
+    el.setAttribute('aria-hidden', 'true');
+    setSprite(el, dex, sid);
+    return el.outerHTML;
+  }
+
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => t.classList.remove('show'), 1400);
+  }
+
+  function calcCP(bAtk, bDef, bHp, a, d, h, cpm) {
+    const cp = Math.floor((bAtk + a) * Math.sqrt(bDef + d) * Math.sqrt(bHp + h) * cpm * cpm / 10);
+    return Math.max(10, cp);
+  }
+
+  function bestForIV(poke, a, d, h, mLv) {
+    const maxIdx = Math.min(CPM.length - 1, Math.round((mLv - 1) * 2));
+    let bestIdx = 0;
+    let lo = 0, hi = maxIdx;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      const cp = calcCP(poke.atk, poke.def, poke.hp, a, d, h, CPM[mid]);
+      if (cp <= getLeagueCap(currentLeague)) {
+        bestIdx = mid;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    const cpm = CPM[bestIdx];
+    const cp = calcCP(poke.atk, poke.def, poke.hp, a, d, h, cpm);
+    const atk = (poke.atk + a) * cpm;
+    const def = (poke.def + d) * cpm;
+    const hp = Math.floor((poke.hp + h) * cpm);
+    // 정수 곱을 먼저 계산해야 같은 스탯 곱이 부동소수점 오차로 갈리지 않는다
+    const sp = (poke.atk + a) * (poke.def + d) * hp * (cpm * cpm);
+    const lv = 1 + bestIdx * 0.5;
+    return { a, d, h, lv, cp, atk, def, hp, sp };
+  }
+
+  // 순위 1위 조합만 구한다. computeTable과 같은 식·동점 규칙이며 4,096개 객체를 만들지 않는다.
+  function findBest(poke, mLv, floor = 0) {
+    const cap = getLeagueCap(currentLeague);
+    const maxIdx = Math.min(CPM.length - 1, Math.round((mLv - 1) * 2));
+    let best = null, bestSp = -1;
+    // 개체값이 오르면 CP도 오르므로, 가능한 최고 레벨은 앞 조합의 레벨에서 내려가기만 한다
+    let idxA = maxIdx;
+    // CP 제한과 최고 레벨에서 나올 수 있는 스탯 곱의 상한. 지금 1위보다 낮으면 그 조합들은 볼 필요가 없다.
+    // CP ≤ cap 이면 (공격·√방어·√HP·cpm²) < 10(cap+1) 이고, 스탯 곱 = 공격·방어·HP·cpm³
+    const cpLimit = Math.pow(10 * (cap + 1), 1.5), cpmMax3 = Math.pow(CPM[maxIdx], 3);
+    const bound = (A, D, H) => Math.min(cpLimit * Math.sqrt(Math.sqrt(D * H) / A), A * D * H * cpmMax3) * (1 + 1e-9);
+    const hTop = poke.hp + 15, dTop = poke.def + 15;
+    for (let a = floor; a <= 15; a++) {
+      if (bound(poke.atk + a, dTop, hTop) < bestSp) continue;
+      let idxD = idxA;
+      for (let d = floor; d <= 15; d++) {
+        if (bound(poke.atk + a, poke.def + d, hTop) < bestSp) continue;
+        const base = (poke.atk + a) * Math.sqrt(poke.def + d);
+        let idx = idxD;
+        for (let h = floor; h <= 15; h++) {
+          const s = base * Math.sqrt(poke.hp + h);
+          while (idx > 0 && Math.max(10, Math.floor(s * CPM[idx] * CPM[idx] / 10)) > cap) idx--;
+          if (h === floor) {
+            idxD = idx;
+            if (d === floor) idxA = idx;
+          }
+          const cpm = CPM[idx];
+          const sp = (poke.atk + a) * (poke.def + d) * Math.floor((poke.hp + h) * cpm) * (cpm * cpm);
+          // 동점이면 공격이 낮고, 방어와 체력이 높은 쪽
+          if (sp > bestSp || (sp === bestSp && a === best.a)) {
+            best = { a, d, h };
+            bestSp = sp;
+          }
+        }
+      }
+    }
+    return bestForIV(poke, best.a, best.d, best.h, mLv);
+  }
+  const maxSpCache = new Map();
+  function maxStatProduct(poke, mLv) {
+    const key = `${poke.id}|${getLeagueCap(currentLeague)}|${mLv}`;
+    if (!maxSpCache.has(key)) maxSpCache.set(key, findBest(poke, mLv).sp);
+    return maxSpCache.get(key);
+  }
+  // 현재 리그·바닥값·최대 레벨에서의 결과. 바닥값 미만이면 rank가 없다.
+  function entryFor(poke, a, d, h) {
+    const hit = computeTable(poke, ivFloor, maxLv).byKey.get(`${a}_${d}_${h}`);
+    if (hit) return hit;
+    const e = bestForIV(poke, a, d, h, maxLv);
+    e.spPct = (e.sp / maxStatProduct(poke, maxLv)) * 100;
+    return e;
+  }
+
+  const RANK_CACHE_MAX = 6;
+  function computeTable(poke, floor, mLv) {
+    const cap = getLeagueCap(currentLeague);
+    const key = `${poke.id}|${cap}|${floor}|${mLv}`;
+    if (rankCache.has(key)) {
+      const hit = rankCache.get(key);
+      rankCache.delete(key); // 최근에 쓴 표를 뒤로 보낸다
+      rankCache.set(key, hit);
+      return hit;
+    }
+    const rows = [];
+    for (let a = floor; a <= 15; a++) {
+      for (let d = floor; d <= 15; d++) {
+        for (let h = floor; h <= 15; h++) {
+          rows.push(bestForIV(poke, a, d, h, mLv));
+        }
+      }
+    }
+    // Exact tie-breaker matching PoGoMate (lowest Atk IV first, then highest Def, then HP on identical SP)
+    rows.sort((x, y) => (y.sp - x.sp) || (x.a - y.a) || (y.d - x.d) || (y.h - x.h));
+    // 바닥값을 올려도 스탯 %는 전체 최적 개체 대비로 표시한다
+    const maxSp = floor === 0 ? rows[0].sp : maxStatProduct(poke, mLv);
+    const byKey = new Map();
+    for (let i = 0; i < rows.length; i++) {
+      rows[i].rank = i + 1;
+      rows[i].spPct = (rows[i].sp / maxSp) * 100;
+      byKey.set(`${rows[i].a}_${rows[i].d}_${rows[i].h}`, rows[i]);
+    }
+    const res = { rows, byKey, total: rows.length, maxSp };
+    rankCache.set(key, res);
+    if (rankCache.size > RANK_CACHE_MAX) rankCache.delete(rankCache.keys().next().value);
+    return res;
+  }
+
+  // 베스트 파트너는 +1레벨이 더해진 값이라 Lv.41까지는 XL 없이 도달한다
+  const needsXl = lv => lv > (maxLv > 50 ? 41 : 40);
+  const summaryCache = new Map();
+  // 목록의 XL 표시도 상세에서 고른 바닥값과 최대 레벨을 따른다
+  function getBestSummary(poke) {
+    const cap = getLeagueCap(currentLeague);
+    if (cap > 10000) {
+      // Master League / ML Mega: uncapped, 15/15/15 Lv.50 is always #1 — O(1) instant!
+      const cpm = CPM[98]; // Lv.50
+      return { a: 15, d: 15, h: 15, lv: 50, cp: calcCP(poke.atk, poke.def, poke.hp, 15, 15, 15, cpm), xl: true };
+    }
+    const sk = `${poke.id}|${cap}|${ivFloor}|${maxLv}`;
+    if (summaryCache.has(sk)) return summaryCache.get(sk);
+    const b = findBest(poke, maxLv, ivFloor);
+    const s = { a: b.a, d: b.d, h: b.h, lv: b.lv, cp: b.cp, xl: needsXl(b.lv) };
+    summaryCache.set(sk, s);
+    return s;
+  }
+
+  function favKey(id) { return `pogo_fav_${id}`; }
+  function isFav(id) { return store.get(favKey(id)) === '1'; }
+  function saveFailText() { return isEn() ? 'Could not save on this device' : '이 기기에 저장하지 못했어요'; }
+  function removeFailText() { return isEn() ? 'Could not delete on this device' : '이 기기에서 지우지 못했어요'; }
+  function tempText() { return isEn() ? ' (until you close this page)' : ' (저장소가 차단돼 닫으면 사라져요)'; }
+  function toggleFav(id) {
+    listDirty = true;
+    if (isFav(id)) {
+      showToast(!store.remove(favKey(id)) ? removeFailText()
+        : (isEn() ? 'Removed from favorites' : '즐겨찾기에서 뺐어요'));
+    } else {
+      const res = store.set(favKey(id), '1');
+      showToast(!res ? saveFailText()
+        : (isEn() ? 'Added to favorites' : '즐겨찾기에 저장했어요') + (res === 'temp' ? tempText() : ''));
+    }
+  }
+  function saveIvKey(id, a, d, h) { return `pogo_iv_${id}_${a}_${d}_${h}`; }
+  // 개체값은 키에서 읽는다. 저장 내용이 손상돼도 기록을 잃지 않고, 다른 폼의 기록과 섞이지 않는다.
+  function parseIvKey(k) {
+    const m = /^pogo_iv_(.+)_(\d{1,2})_(\d{1,2})_(\d{1,2})$/.exec(k);
+    if (!m) return null;
+    const a = Number(m[2]), d = Number(m[3]), h = Number(m[4]);
+    if (a > 15 || d > 15 || h > 15) return null;
+    return { key: k, id: m[1], a, d, h };
+  }
+  // 순위와 CP는 저장 당시 값이 아니라 지금 보고 있는 리그·조건으로 다시 계산한다.
+  function getSavedFor(poke) {
+    return store.keys().map(parseIvKey).filter(s => s && s.id === poke.id)
+      .map(s => Object.assign(s, { entry: entryFor(poke, s.a, s.d, s.h) }))
+      .sort((x, y) => y.entry.spPct - x.entry.spPct || x.a - y.a || y.d - x.d || y.h - x.h);
+  }
+  function savedIdSet() {
+    const ids = new Set();
+    for (const k of store.keys()) {
+      const s = parseIvKey(k);
+      if (s) ids.add(s.id);
+      else if (k.startsWith('pogo_fav_') && store.get(k) === '1') ids.add(k.slice(9));
+    }
+    return ids;
+  }
+
+  function renderList() {
+    if (currentLeague === 'events') return;
+    listDirty = false;
+    const cap = getLeagueCap(currentLeague);
+    const metaNamesKo = { gl: '슈퍼리그', mega: '슈퍼리그 메가', ml: '마스터리그', ml_mega: '마스터리그 메가', holiday: '홀리데이 컵' };
+    const metaNamesEn = { gl: 'Great League', mega: 'GL Mega', ml: 'Master League', ml_mega: 'ML Mega', holiday: 'Holiday Cup' };
+    const modeLabel = isEn() ? (metaNamesEn[currentLeague] || 'Great League') : (metaNamesKo[currentLeague] || '슈퍼리그');
+    const capText = cap > 10000 ? (isEn() ? 'No CP cap' : 'CP 제한 없음') : (isEn() ? `CP ≤ ${cap}` : `CP ${cap} 이하`);
+    const updated = (window.POGO_LEAGUE_UPDATED || {})[currentLeague] || window.POGO_UPDATED; // 원본에서 사라져 예전 데이터를 유지하는 컵은 그 날짜를 보여 준다
+    $('subInfo').textContent = isEn()
+      ? `PvPoke ${modeLabel} · ${updated} · ${capText}`
+      : `PvPoke ${modeLabel} 기준 · ${updated} · ${capText}`;
+    const hasMega = currentLeague === 'mega' || currentLeague === 'ml_mega';
+    const uncapped = cap > 10000; // 마스터 계열은 모두 Lv.50 기준이라 XL 제외가 의미 없다
+    $('megaOnlyChip').style.display = hasMega ? 'inline-block' : 'none';
+    $('noXlChip').style.display = uncapped ? 'none' : '';
+    if ((!hasMega && currentFilter === 'megaonly') || (uncapped && currentFilter === 'noxl')) {
+      currentFilter = 'all';
+      document.querySelectorAll('#filterChips .chip').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+    }
+
+    const q = searchQuery.trim().toLowerCase();
+    const qDex = /^#?\d+$/.test(q) ? parseInt(q.replace(/^#/, ''), 10) : null;
+    const list = activeData();
+    const savedIds = currentFilter === 'saved' ? savedIdSet() : null;
+    const filtered = list.filter(p => {
+      if (savedIds && !savedIds.has(p.id)) return false;
+      if (currentFilter === 'megaonly' && !p.mg) return false;
+      if (currentFilter === 'normal' && (p.sh || p.mg)) return false;
+      if (currentFilter === 'shadow' && !p.sh) return false;
+      if (currentFilter === 'legacy' && !hasRecLegacy(p)) return false;
+      return matchesQuery(p) && !(currentFilter === 'noxl' && getBestSummary(p).xl);
+    });
+    function matchesQuery(p) {
+      if (!q) return true;
+      if (qDex !== null) {
+        return p.dex === qDex || (p.pre || []).some(pr => pr.dex === qDex);
+      }
+      const preMatch = (p.pre || []).some(pr =>
+        (pr.ko || '').toLowerCase().includes(q) ||
+        (pr.en || '').toLowerCase().includes(q)
+      );
+      return (p.ko || '').toLowerCase().includes(q) ||
+             (p.alt || '').toLowerCase().includes(q) || // 이전 버전의 이름
+             (p.en || '').toLowerCase().includes(q) ||
+             (p.id || '').toLowerCase().includes(q) ||
+             preMatch ||
+             p.types.some(t => (TYPE_KO[t] || '').toLowerCase().includes(q) || t.toLowerCase().includes(q));
+    }
+
+    $('listCount').textContent = isEn() ? `${filtered.length} Pokémon` : `${filtered.length}종`;
+    const box = $('pokeList');
+    if (!filtered.length) {
+      box.innerHTML = `<div class="empty-state">${currentFilter === 'saved'
+        ? (isEn() ? 'No saved Pokémon yet.' : '아직 저장한 포켓몬이 없어요.')
+        : (isEn() ? 'No matching results.' : '검색 결과가 없어요.')}</div>`;
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    const slice = q ? filtered : filtered.slice(0, listLimit);
+    for (const p of slice) {
+      const btn = document.createElement('button');
+      btn.className = 'poke-row';
+      btn.onclick = () => openDetail(p);
+
+      const typesHtml = p.types.map(t =>
+        `<span><span class="type-dot" style="background:${TYPE_COLOR[t] || '#888'}">${typeSvg(t)}</span>${typeLabel(t)}</span>`
+      ).join(' · ');
+      const preLine = '';
+      const showXl = !uncapped && getBestSummary(p).xl;
+
+      btn.innerHTML = `
+        <div class="rank-num ${p.rank <= 25 ? 'top' : ''}">#${p.rank}</div>
+        <div class="sprite-thumb">${spriteHtml(p.dex, '', p.id)}</div>
+        <div class="poke-main">
+          <div class="poke-name-line">
+            <span class="poke-ko">${esc(pokeName(p))}</span>
+            ${p.mg ? `<span class="badge mega">${isEn() ? 'Mega' : '메가'}</span>` : ''}
+            ${p.sh ? `<span class="badge shadow">${isEn() ? 'Shadow' : '그림자'}</span>` : ''}
+            ${hasRecLegacy(p) ? `<span class="badge etm">${isEn() ? 'Legacy' : '레거시'}</span>` : ''}
+            ${showXl ? '<span class="badge xl">XL</span>' : ''}
+            ${isFav(p.id) ? '<span class="badge">★</span>' : ''}
+          </div>
+          <div class="poke-sub">${typesHtml}${preLine}</div>
+        </div>
+      `;
+      frag.appendChild(btn);
+    }
+    box.innerHTML = '';
+    box.appendChild(frag);
+    if (!q && filtered.length > listLimit) {
+      const more = document.createElement('button');
+      more.className = 'save-btn';
+      more.style.gridColumn = '1 / -1';
+      more.style.marginTop = '4px';
+      const rem = filtered.length - listLimit;
+      const step = Math.min(100, rem);
+      more.textContent = isEn()
+        ? `Load ${step} more (${listLimit}/${filtered.length})`
+        : `${step}종 더 보기 (${listLimit}/${filtered.length})`;
+      more.onclick = () => {
+        listLimit += 100;
+        renderList();
+      };
+      box.appendChild(more);
+    }
+  }
+
+  // 상세나 날짜 시트가 열려 있는 동안 방문 기록을 하나만 쌓아, 시스템·호스트의 뒤로 가기가 목록으로 가게 한다.
+  // 기록을 쓸 수 없는 환경에서는 화면만 여닫는다.
+  let entryId = null;   // 지금 열린 화면이 쌓은 기록
+  let leavingId = null; // history.back()으로 떠나는 중인 기록. popstate가 늦게 와도 이 값으로 구분한다
+  function currentEntryId() {
+    try { return (history.state && history.state.pogoOverlay) || null; } catch (e) { return null; }
+  }
+  function overlayOpen() { return !!currentPoke || $('daySheetBackdrop').classList.contains('show'); }
+  function pushOverlayEntry() {
+    if (leavingId) return; // 앞 화면의 기록을 떠나는 중이면 popstate에서 쌓는다
+    if (!currentEntryId()) {
+      try {
+        history.scrollRestoration = 'manual';
+        history.pushState({ pogoOverlay: Date.now() }, '');
+      } catch (e) {}
+    }
+    entryId = currentEntryId();
+  }
+  function dropOverlayEntry() {
+    entryId = null;
+    if (leavingId || !currentEntryId()) return;
+    leavingId = currentEntryId();
+    try { history.back(); } catch (e) { leavingId = null; }
+  }
+  window.addEventListener('popstate', () => {
+    const at = currentEntryId();
+    if (at && at === leavingId) return; // 아직 떠나지 않았다
+    leavingId = null;
+    if (at) {
+      if (overlayOpen()) entryId = at;
+      else dropOverlayEntry(); // '앞으로 가기'로 빈 기록에 들어온 경우
+    } else if (overlayOpen()) {
+      if (entryId) { // 열린 화면의 기록에서 뒤로 갔다
+        entryId = null;
+        closeDetail();
+        closeDaySheet();
+      } else {
+        pushOverlayEntry(); // 앞 화면의 기록을 떠났을 뿐이다. 새 화면의 기록을 쌓는다
+      }
+    }
+  });
+  // 새로고침 때 목록 스크롤 복원은 브라우저 기본 동작에 맡긴다
+  window.addEventListener('pagehide', () => { try { history.scrollRestoration = 'auto'; } catch (e) {} });
+  dropOverlayEntry(); // 상세를 연 채 새로고침하면 남는 기록을 정리한다
+
+  function openDetail(poke) {
+    pushOverlayEntry();
+    currentPoke = poke;
+    // Reset floor to 0 by default unless user picked otherwise
+    const t = computeTable(poke, ivFloor, maxLv);
+    const best = t.rows[0];
+    ivA = best.a; ivD = best.d; ivH = best.h;
+    listScrollY = window.scrollY;
+    $('listView').classList.add('hide');
+    $('detailView').classList.add('show');
+    document.documentElement.classList.add('detail-open');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    renderDetail();
+  }
+
+  let swipeCloseTimer = null;
+  function closeDetail() { // 목록 버튼, 스와이프, 뒤로 가기가 모두 이 함수로 닫는다
+    if (!currentPoke) return;
+    currentPoke = null;
+    clearTimeout(swipeCloseTimer);
+    swipeCloseTimer = null;
+    $('swipeGuard').classList.remove('show');
+    $('detailView').style.transition = '';
+    $('detailView').style.transform = '';
+    $('detailView').classList.remove('show');
+    document.documentElement.classList.remove('detail-open');
+    $('listView').classList.remove('hide');
+    if (listDirty) renderList();
+    window.scrollTo({ top: listScrollY, behavior: 'instant' });
+    dropOverlayEntry();
+  }
+
+  function renderDetail() {
+    if (!currentPoke) return;
+    const p = currentPoke;
+    $('dKo').textContent = pokeName(p);
+    $('dEn').textContent = isEn() ? `#${p.dex}` : `#${p.dex} ${p.en}`;
+    if ($('hTypes')) {
+      $('hTypes').innerHTML = (p.types || []).map(t =>
+        `<span class="d-type-pill" style="background:${TYPE_COLOR[t] || '#888'}">${typeSvg(t)}${typeLabel(t)}</span>`
+      ).join('');
+    }
+    if ($('backBtn')) $('backBtn').textContent = isEn() ? '← List' : '← 목록';
+    $('favBtn').textContent = isFav(p.id) ? '★' : '☆';
+    setSprite($('hSprite'), p.dex, p.id);
+    $('hSprite').setAttribute('aria-label', pokeName(p));
+    const lgTitlesEn = { gl: 'Great League IV Ranks', mega: 'Great League Mega IV Ranks', ml: 'Master League IV Ranks', ml_mega: 'Master League Mega IV Ranks', holiday: 'Holiday Cup IV Ranks' };
+    const lgTitlesKo = { gl: '슈퍼리그 개체값 순위', mega: '슈퍼리그 메가 개체값 순위', ml: '마스터리그 개체값 순위', ml_mega: '마스터리그 메가 개체값 순위', holiday: '홀리데이 컵 개체값 순위' };
+    $('hLeagueLabel').textContent = isEn() ? (lgTitlesEn[currentLeague] || 'Great League IV Ranks') : (lgTitlesKo[currentLeague] || '슈퍼리그 개체값 순위');
+    $('dScore').textContent = `PvPoke #${p.rank} (${p.score.toFixed(1)})`;
+
+    // Hero stat labels
+    const heroK = document.querySelectorAll('.hero-stats .hero-stat .k');
+    if (heroK.length === 4) {
+      const kLabels = isEn() ? ['Max CP', 'Level', 'Stat Prod', 'XL'] : ['완성 CP', '레벨', '스탯 곱', 'XL'];
+      heroK.forEach((el, i) => { el.textContent = kLabels[i]; });
+    }
+
+    // All 6 detail section titles cleanly by index!
+    const secH2 = document.querySelectorAll('#detailView .section-head h2');
+    if (secH2[0]) secH2[0].textContent = isEn() ? 'Evolution Line' : '전 진화체 · 계통';
+    if (secH2[1]) secH2[1].textContent = isEn() ? 'Moveset Analysis' : '기술 분석 (추천 · 레거시)';
+    if (secH2[2]) secH2[2].textContent = isEn() ? 'Type Effectiveness' : '타입 상성';
+    if (secH2[3]) secH2[3].textContent = isEn() ? 'Enter IVs' : '내 개체값 입력';
+    if (secH2[4]) secH2[4].textContent = isEn() ? 'Top 5 IVs' : '최적 개체값 TOP 5';
+    if (secH2[5]) secH2[5].textContent = isEn() ? 'Saved IVs' : '내가 저장한 개체';
+    if ($('top5Hint')) $('top5Hint').textContent = isEn() ? 'Tap to apply' : '누르면 바로 적용';
+    if ($('saveIvBtn')) $('saveIvBtn').textContent = isEn() ? 'Save This IV' : '이 개체 저장하기';
+
+    // Slider labels
+    const ivLbls = document.querySelectorAll('#detailView .iv-label');
+    if (ivLbls.length === 3) {
+      const sl = isEn() ? ['Atk', 'Def', 'HP'] : ['공격', '방어', '체력'];
+      ivLbls.forEach((el, i) => { el.textContent = sl[i]; });
+    }
+
+    // Floor & Level option buttons
+    const fMap = isEn()
+      ? { '0': 'All (0+)', '1': 'Trade (1+)', '6': 'Shadow (6+)', '10': 'Raid (10+)' }
+      : { '0': '전체 (0+)', '1': '교환 (1+)', '6': '그림자 (6+)', '10': '레이드 (10+)' };
+    document.querySelectorAll('#floorChips .opt-chip').forEach(b => { if (fMap[b.dataset.floor]) b.textContent = fMap[b.dataset.floor]; });
+    const lMap = isEn()
+      ? { '50': 'Lv.50 Cap', '51': 'Best Buddy (Lv.51)' }
+      : { '50': 'Lv.50 기준', '51': '베스트 파트너 (Lv.51)' };
+    document.querySelectorAll('#lvChips .opt-chip').forEach(b => { if (lMap[b.dataset.maxlv]) b.textContent = lMap[b.dataset.maxlv]; });
+
+    // Evolution chain card
+    const pre = p.pre || [];
+    const nodeLabel = n => isEn() ? (n.en || n.ko) : n.ko;
+    const evoChain = $('evoChain');
+    evoChain.innerHTML = '';
+    if (pre.length) {
+      $('evoSub').textContent = `${pre.map(nodeLabel).join(' → ')} → ${pokeName(p)}`;
+      for (const node of pre) {
+        const div = document.createElement('div');
+        div.className = 'evo-node';
+        div.innerHTML = `${spriteHtml(node.dex)}<div class="ename">${esc(nodeLabel(node))}</div>`;
+        evoChain.appendChild(div);
+        const arr = document.createElement('div');
+        arr.className = 'evo-arrow';
+        arr.textContent = '→';
+        evoChain.appendChild(arr);
+      }
+      const cur = document.createElement('div');
+      cur.className = 'evo-node current';
+      cur.innerHTML = `${spriteHtml(p.dex, '', p.id)}<div class="ename">${esc(pokeName(p))}</div>`;
+      evoChain.appendChild(cur);
+    } else {
+      $('evoSub').textContent = isEn() ? 'No pre-evolution' : '전 진화체 없음';
+      const cur = document.createElement('div');
+      cur.className = 'evo-node current';
+      cur.innerHTML = `${spriteHtml(p.dex, '', p.id)}<div class="ename">${esc(pokeName(p))} ${isEn() ? '(Base)' : '(단일/최하위)'}</div>`;
+      evoChain.appendChild(cur);
+    }
+
+    $('sA').value = ivA; $('vA').textContent = ivA;
+    $('sD').value = ivD; $('vD').textContent = ivD;
+    $('sH').value = ivH; $('vH').textContent = ivH;
+    $('ivSumLabel').textContent = isEn() ? `Total ${ivA + ivD + ivH}/45` : `합계 ${ivA + ivD + ivH}/45`;
+
+    const table = computeTable(p, ivFloor, maxLv);
+    const entry = entryFor(p, ivA, ivD, ivH);
+    const outOfFloor = !entry.rank;
+
+    if (outOfFloor) {
+      $('hRank').innerHTML = isEn() ? `− <span>Below floor</span>` : `− <span>바닥값 미만</span>`;
+      $('hPct').textContent = isEn() ? `Stat ${entry.spPct.toFixed(2)}%` : `스탯 ${entry.spPct.toFixed(2)}%`;
+    } else {
+      const topPct = (entry.rank / table.total) * 100;
+      const pctStr = topPct < 0.1 ? topPct.toFixed(2) : topPct.toFixed(1);
+      $('hRank').innerHTML = `#${entry.rank} <span>/ ${table.total.toLocaleString()}</span>`;
+      $('hPct').textContent = isEn() ? `Top ${pctStr}%` : `상위 ${pctStr}%`;
+    }
+    $('hCp').textContent = entry.cp;
+    $('hLv').textContent = entry.lv.toFixed(1);
+    $('hSpPct').textContent = `${entry.spPct.toFixed(1)}%`;
+    $('hXl').textContent = needsXl(entry.lv) ? (isEn() ? 'Needed' : '필요') : (isEn() ? 'No' : '불필요');
+    $('hRealStats').textContent = isEn()
+      ? `Atk ${entry.atk.toFixed(1)} · Def ${entry.def.toFixed(1)} · HP ${entry.hp}`
+      : `공격 ${entry.atk.toFixed(1)} · 방어 ${entry.def.toFixed(1)} · HP ${entry.hp}`;
+    $('hPvpRank').textContent = `PvPoke #${p.rank}`;
+
+    // Top 5
+    const t5 = $('top5List');
+    t5.innerHTML = '';
+    for (const r of table.rows.slice(0, 5)) {
+      const b = document.createElement('button');
+      b.className = `top-row ${r.a === ivA && r.d === ivD && r.h === ivH ? 'current' : ''}`;
+      b.innerHTML = `
+        <div class="top-left">
+          <span class="top-r">#${r.rank}</span>
+          <span class="top-iv">${r.a} / ${r.d} / ${r.h}</span>
+        </div>
+        <div class="top-right">CP ${r.cp} · Lv ${r.lv.toFixed(1)} · ${r.spPct.toFixed(2)}%</div>
+      `;
+      b.onclick = () => {
+        ivA = r.a; ivD = r.d; ivH = r.h;
+        renderDetail();
+      };
+      t5.appendChild(b);
+    }
+
+    // Saved IVs
+    const saved = getSavedFor(p);
+    const sc = $('savedCard');
+    if (saved.length) {
+      sc.style.display = 'block';
+      $('savedCount').textContent = isEn() ? `${saved.length} saved` : `${saved.length}개`;
+      const sl = $('savedList');
+      sl.innerHTML = '';
+      for (const s of saved) {
+        const div = document.createElement('div');
+        div.className = 'saved-row';
+        const e = s.entry;
+        div.innerHTML = `
+          <div class="saved-info">
+            <div class="saved-main"></div>
+            <div class="saved-sub"></div>
+          </div>
+          <button class="del-btn">${isEn() ? 'Delete' : '삭제'}</button>
+        `;
+        const rankText = e.rank ? `#${e.rank}` : (isEn() ? 'Below floor' : '바닥값 미만');
+        div.querySelector('.saved-main').textContent = `${s.a} / ${s.d} / ${s.h} · ${rankText} (CP ${e.cp})`;
+        div.querySelector('.saved-sub').textContent = `Lv ${e.lv.toFixed(1)} · ${isEn() ? 'Stat' : '스탯'} ${e.spPct.toFixed(2)}%`;
+        div.querySelector('.saved-info').onclick = () => {
+          ivA = s.a; ivD = s.d; ivH = s.h;
+          renderDetail();
+        };
+        div.querySelector('.del-btn').onclick = () => {
+          if (!store.remove(s.key)) { showToast(removeFailText()); return; }
+          listDirty = true;
+          renderDetail();
+          showToast(isEn() ? 'Deleted' : '삭제했어요');
+        };
+        sl.appendChild(div);
+      }
+    } else {
+      sc.style.display = 'none';
+    }
+
+    // PoGoMate-style 2-column Korean move analysis
+    const ml = $('movesList');
+    if (!movesReady()) {
+      ml.innerHTML = `<div class="empty-state">${movesFailText()}</div><button class="save-btn">${retryText()}</button>`;
+      ml.querySelector('button').onclick = reloadMoves;
+      renderEffectiveness(p);
+      return;
+    }
+    const { fms, cms } = movesFor(p);
+    const renderFastCards = arr => {
+      if (!arr || !arr.length) return `<div class="sub">${isEn() ? 'No data' : '정보 없음'}</div>`;
+      return arr.map(m => {
+        const bg = TYPE_COLOR[m.t] || '#888';
+        const badges = [
+          m.leg ? `<span class="m-pill leg">${isEn() ? 'Legacy' : '특별한기술'}</span>` : '',
+          m.rec ? `<span class="m-pill rec">${isEn() ? 'Best' : '추천'}</span>` : '',
+          m.stab ? `<span class="m-pill stab">${isEn() ? 'STAB' : '자속'}</span>` : ''
+        ].filter(Boolean).join('');
+        return `
+          <div class="move-card ${m.rec ? 'is-rec' : ''}">
+            <div class="mc-head">
+              <span class="mc-type" style="background:${bg}">${typeSvg(m.t)}</span>
+              <span class="mc-name">${esc(isEn() ? (m.en || m.n) : m.n)}</span>
+            </div>
+            ${badges ? `<div class="mc-badges">${badges}</div>` : ''}
+            <div class="mc-stats">
+              <span>${m.tr}${isEn() ? 'T' : '턴'}</span>
+              <span>${isEn() ? 'D' : '위력'} <strong>${m.p}</strong></span>
+              <span>${isEn() ? 'E' : '에너지'} <span class="e-plus">+${m.e}</span></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+    const renderChgCards = arr => {
+      if (!arr || !arr.length) return `<div class="sub">${isEn() ? 'No data' : '정보 없음'}</div>`;
+      return arr.map(m => {
+        const bg = TYPE_COLOR[m.t] || '#888';
+        const badges = [
+          m.leg ? `<span class="m-pill leg">${isEn() ? 'Legacy' : '특별한기술'}</span>` : '',
+          m.rec ? `<span class="m-pill rec">${isEn() ? 'Best' : '추천'}</span>` : '',
+          m.stab ? `<span class="m-pill stab">${isEn() ? 'STAB' : '자속'}</span>` : ''
+        ].filter(Boolean).join('');
+        return `
+          <div class="move-card ${m.rec ? 'is-rec' : ''}">
+            <div class="mc-head">
+              <span class="mc-type" style="background:${bg}">${typeSvg(m.t)}</span>
+              <span class="mc-name">${esc(isEn() ? (m.en || m.n) : m.n)}</span>
+            </div>
+            ${badges ? `<div class="mc-badges">${badges}</div>` : ''}
+            <div class="mc-stats">
+              <span>${isEn() ? 'D' : '위력'} <strong>${m.p}</strong></span>
+              <span>${isEn() ? 'E' : '에너지'} <span class="e-cost">${m.e}</span></span>
+              <span>DPE <span class="dpe-v">${m.dpe}</span></span>
+            </div>
+            ${m.cnt ? `<div class="mc-counts">${isEn() ? 'Fast moves' : '노말어택 횟수'}: <strong>${m.cnt}</strong></div>` : ''}
+            ${m.buf ? `<div class="mc-buff">${esc(isEn() ? m.buf.replace(/자신 /g, 'Self ').replace(/상대 /g, 'Opp ').replace(/공격/g, 'Atk').replace(/방어/g, 'Def') : m.buf)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    };
+    ml.innerHTML = `
+      <div class="moves-2col">
+        <div>
+          <div class="move-col-title">${isEn() ? 'Fast Attacks' : '노말어택'}</div>
+          ${renderFastCards(fms)}
+        </div>
+        <div>
+          <div class="move-col-title">${isEn() ? 'Charged Attacks' : '스페셜어택'}</div>
+          ${renderChgCards(cms)}
+        </div>
+      </div>
+    `;
+    renderEffectiveness(p);
+  }
+
+  // Exact Pokemon GO type chart multipliers (SE=1.6, NVE=0.625, IMM=0.390625)
+  const ALL_TYPES = ['normal','fire','water','grass','electric','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy'];
+  const DEF_CHART = {
+    normal:   { w: ['fighting'], r: [], i: ['ghost'] },
+    fire:     { w: ['water','ground','rock'], r: ['fire','grass','ice','bug','steel','fairy'], i: [] },
+    water:    { w: ['electric','grass'], r: ['fire','water','ice','steel'], i: [] },
+    grass:    { w: ['fire','ice','poison','flying','bug'], r: ['water','electric','grass','ground'], i: [] },
+    electric: { w: ['ground'], r: ['electric','flying','steel'], i: [] },
+    ice:      { w: ['fire','fighting','rock','steel'], r: ['ice'], i: [] },
+    fighting: { w: ['flying','psychic','fairy'], r: ['bug','rock','dark'], i: [] },
+    poison:   { w: ['ground','psychic'], r: ['grass','fighting','poison','bug','fairy'], i: [] },
+    ground:   { w: ['water','grass','ice'], r: ['poison','rock'], i: ['electric'] },
+    flying:   { w: ['electric','ice','rock'], r: ['grass','fighting','bug'], i: ['ground'] },
+    psychic:  { w: ['bug','ghost','dark'], r: ['fighting','psychic'], i: [] },
+    bug:      { w: ['fire','flying','rock'], r: ['grass','fighting','ground'], i: [] },
+    rock:     { w: ['water','grass','fighting','ground','steel'], r: ['normal','fire','poison','flying'], i: [] },
+    ghost:    { w: ['ghost','dark'], r: ['poison','bug'], i: ['normal','fighting'] },
+    dragon:   { w: ['ice','dragon','fairy'], r: ['fire','water','electric','grass'], i: [] },
+    dark:     { w: ['fighting','bug','fairy'], r: ['ghost','dark'], i: ['psychic'] },
+    steel:    { w: ['fire','fighting','ground'], r: ['normal','grass','ice','flying','psychic','bug','rock','dragon','steel','fairy'], i: ['poison'] },
+    fairy:    { w: ['poison','steel'], r: ['fighting','bug','dark'], i: ['dragon'] }
+  };
+  function renderEffectiveness(p) {
+    const body = $('effBody');
+    if (!body) return;
+    const weaks = [], resists = [];
+    for (const atk of ALL_TYPES) {
+      let mult = 1;
+      for (const dt of (p.types || [])) {
+        const c = DEF_CHART[dt];
+        if (!c) continue;
+        if (c.w.includes(atk)) mult *= 1.6;
+        else if (c.r.includes(atk)) mult *= 0.625;
+        else if (c.i.includes(atk)) mult *= 0.390625;
+      }
+      if (mult > 1.05) weaks.push({ t: atk, m: mult });
+      else if (mult < 0.95) resists.push({ t: atk, m: mult });
+    }
+    weaks.sort((a, b) => b.m - a.m);
+    resists.sort((a, b) => a.m - b.m);
+    const fmt = m => m >= 2.5 ? '×2.56' : m >= 1.5 ? '×1.6' : m <= 0.26 ? '×0.24' : m <= 0.41 ? '×0.39' : '×0.625';
+    const chipHtml = (x, kind) => {
+      const cls = kind === 'w' && x.m >= 2.5 ? 'is-dbl-weak' : (kind === 'r' && x.m <= 0.41 ? 'is-dbl-resist' : '');
+      return `<span class="eff-chip ${cls}" title="${typeLabel(x.t)}"><span class="mc-type" style="background:${TYPE_COLOR[x.t] || '#888'}">${typeSvg(x.t)}</span>${fmt(x.m)}</span>`;
+    };
+    const sub = $('effSub');
+    if (sub) sub.innerHTML = `<span style="display:inline-flex;gap:4px;align-items:center;">${(p.types || []).map(t =>
+      `<span class="d-type-pill sm" style="background:${TYPE_COLOR[t] || '#888'}">${typeSvg(t)}${typeLabel(t)}</span>`
+    ).join('')}</span>`;
+    body.innerHTML = `
+      <div class="eff-group">
+        <div class="eff-label weak">${isEn() ? 'Weaknesses' : '약점'}</div>
+        <div class="eff-grid">${weaks.map(x => chipHtml(x, 'w')).join('')}</div>
+      </div>
+      <div class="eff-group">
+        <div class="eff-label resist">${isEn() ? 'Resistances' : '반감'}</div>
+        <div class="eff-grid">${resists.map(x => chipHtml(x, 'r')).join('')}</div>
+      </div>
+    `;
+  }
+
+  function nowKst() { // "YYYY-MM-DD HH:MM", 이벤트 데이터와 같은 형식
+    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 16).replace('T', ' ');
+  }
+  function todayKstDate() { return nowKst().slice(0, 10); }
+  function evColorClass(ev) {
+    const t = ev.type || '';
+    if (t === 'pokemon-spotlight-hour') return 't-spotlight';
+    if (t === 'community-day') return 't-cd';
+    if (t === 'max-mondays' || t === 'max-battles') return 't-max';
+    if (t === 'raid-hour' || t === 'raid-day' || t === 'raid-battles') return 't-raid';
+    if (t === 'go-battle-league') return 't-gbl';
+    if (t === 'hatch-day' || t === 'go-tour' || t === 'pokemon-go-tour' || t === 'go-fest' || t === 'safari-zone') return 't-special';
+    return 't-event';
+  }
+  function evName(ev) { return isEn() ? (ev.nameEn || ev.name) : ev.name; }
+  function evType(ev) { return isEn() ? (ev.typeEn || ev.typeKo || 'Event') : (ev.typeKo || '이벤트'); }
+  function evNotes(ev) { return isEn() ? (ev.notesEn && ev.notesEn.length ? ev.notesEn : []) : (ev.notes || []); }
+  function shortBarLabel(ev) {
+    if (isEn()) {
+      if (ev.type === 'max-mondays') return 'Max Mon';
+      if (ev.type === 'raid-hour') return 'Raid Hr';
+      if (ev.type === 'pokemon-spotlight-hour') return 'Spotlight';
+      return (ev.nameEn || ev.name || '').replace(/Pokémon GO /gi, '').trim();
+    }
+    const n = ev.name || '';
+    if (ev.type === 'max-mondays') return '맥스 먼데이';
+    if (ev.type === 'raid-hour') return '레이드 아워';
+    if (ev.type === 'pokemon-spotlight-hour') return '스포트라이트';
+    return n.replace(/Pokémon GO /gi, '').replace(/Timed Research/gi, '리서치').trim();
+  }
+  function isoOf(y, m, d) {
+    return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  }
+  function isRaidEvent(ev) {
+    return ['raid-battles', 'raid-day', 'raid-hour', 'max-mondays', 'max-battles'].includes(ev.type);
+  }
+  // from~to 기간에 하루라도 걸치고 현재 필터에 맞는 이벤트 (날짜 시트와 월간 건수가 함께 쓴다)
+  function eventsBetween(from, to) {
+    return EVENTS.filter(ev => ev.startDate && ev.startDate <= to && (ev.endDate || ev.startDate) >= from
+      && (currentEvFilter !== 'raid' || isRaidEvent(ev)));
+  }
+  function evMatchesMode(ev) {
+    // Skip months-long ambient background seasons in calendar bars so grid stays clean like PoGoMate
+    if (ev.type === 'season' || ev.type === 'go-pass') return false;
+    if (currentEvFilter === 'raid') return isRaidEvent(ev);
+    if (currentEvFilter === 'event') return true; // show events + weekly highlights like PoGoMate
+    return true;
+  }
+  function evPriority(ev) {
+    const t = ev.type || '';
+    if (['go-tour', 'pokemon-go-tour', 'go-fest', 'pokemon-go-wild-area', 'safari-zone'].includes(t)) return 100;
+    if (t === 'community-day') return 95;
+    if (['raid-day', 'hatch-day', 'max-battles'].includes(t)) return 90;
+    if (t === 'event') return 85;
+    if (t === 'pokemon-spotlight-hour') return 75;
+    if (t === 'raid-hour') return 72;
+    if (t === 'max-mondays') return 70;
+    if (t === 'raid-battles') return 65;
+    if (t === 'go-battle-league') return 50;
+    if (t === 'timed-research') return 30;
+    if (['season', 'go-pass'].includes(t)) return 10;
+    return 40;
+  }
+  function fmtKorDateWithDow(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    if (isEn()) {
+      const mos = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      return `${mos[m - 1]} ${d} (${dows[dt.getDay()]})`;
+    }
+    const dows = ['일', '월', '화', '수', '목', '금', '토'];
+    return `${m}월 ${d}일 (${dows[dt.getDay()]})`;
+  }
+  function fmtMonthDay(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    if (isEn()) return iso;
+    return (y !== Number(todayKstDate().slice(0, 4)) ? `${y}년 ` : '') + `${m}월 ${d}일`;
+  }
+  // GO 투어 현장·글로벌 행사는 기간 내내가 아니라 매일 같은 시간대에만 열린다 (LeekDuck 회차 표 기준).
+  // 회차별 [시작, 종료] 목록을 돌려주고, 그 밖의 이벤트는 null.
+  function dailySessions(ev) {
+    if (ev.type !== 'pokemon-go-tour' || !ev.start || !ev.end) return null;
+    const sTime = ev.start.slice(11, 16), eTime = ev.end.slice(11, 16);
+    if (ev.startDate === ev.endDate || !(sTime < eTime)) return null;
+    const out = [];
+    for (let t = Date.parse(ev.startDate); t <= Date.parse(ev.endDate); t += 86400000) {
+      const day = new Date(t).toISOString().slice(0, 10);
+      out.push([`${day} ${sTime}`, `${day} ${eTime}`]);
+    }
+    return out;
+  }
+  function fmtSheetTime(ev) {
+    const sDate = ev.startDate || '';
+    const eDate = ev.endDate || sDate;
+    const sTime = (ev.start || '').slice(11, 16);
+    const eTime = (ev.end || '').slice(11, 16);
+    const now = nowKst();
+    const today = now.slice(0, 10);
+    // 시작 시각은 포함하고 종료 시각은 포함하지 않는다
+    const upcoming = now < (ev.start || `${sDate} 00:00`);
+    const ended = now >= (ev.end || `${eDate} 24:00`);
+    const diff = Math.round((new Date(sDate) - new Date(today)) / 86400000);
+    const dday = diff > 0 ? `D-${diff}` : (isEn() ? 'Today' : '오늘');
+    if (sDate === eDate && sTime && eTime) {
+      const range = `${sTime} - ${eTime}`;
+      if (upcoming) return isEn() ? `${dday} · ${range}` : `${dday} · ${range} 예정`;
+      if (ended) return isEn() ? `Ended · ${range}` : `${range} 종료`;
+      return isEn() ? `Live · ${range}` : `${range} 진행 중`;
+    }
+    const sessions = dailySessions(ev);
+    if (sessions && !ended) {
+      const range = `${sTime} - ${eTime}`;
+      const daily = isEn() ? `daily ${range}` : `매일 ${range}`;
+      if (upcoming) {
+        return `${dday} · ${fmtMonthDay(sDate)} ~ ${fmtMonthDay(eDate)} · ${daily}` + (isEn() ? '' : ' 예정');
+      }
+      const next = sessions.find(s => now < s[1]);
+      if (now >= next[0]) return isEn() ? `Live · until ${eTime} today · ${daily}` : `오늘 ${eTime}까지 진행 중 · ${daily}`;
+      const nextDay = next[0].slice(0, 10);
+      const when = `${nextDay === today ? (isEn() ? 'today' : '오늘') : fmtMonthDay(nextDay)} ${sTime}`;
+      return isEn() ? `Next starts ${when} · ${daily}` : `다음 시작 ${when} · ${daily}`;
+    }
+    const startAt = `${fmtMonthDay(sDate)}${sTime ? ' ' + sTime : ''}`;
+    const endAt = `${fmtMonthDay(eDate)}${eTime ? ' ' + eTime : ''}`;
+    if (ended) return isEn() ? `Ended ${endAt}` : `${endAt} 종료`;
+    if (upcoming) return isEn() ? `${dday} · ${startAt} ~ ${endAt}` : `${dday} · ${startAt} ~ ${endAt} 예정`;
+    if (eDate === today) return isEn() ? `Ends today ${eTime}` : `오늘 ${eTime}까지 진행 중`;
+    return isEn() ? `Live · ends ${endAt}` : `${endAt}까지 진행 중`;
+  }
+  // 열어 둔 날짜 시트의 상태 문구는 다음 시작·종료 시각, KST 자정, 화면 복귀 때만 다시 쓴다
+  let sheetEvents = [];
+  let sheetTimer = null;
+  function scheduleSheetRefresh() {
+    clearTimeout(sheetTimer);
+    sheetTimer = null;
+    if (!sheetEvents.length) return;
+    const now = Date.now();
+    const kst = 9 * 3600000, day = 86400000;
+    let next = (Math.floor((now + kst) / day) + 1) * day - kst; // 다음 KST 자정 (D-1 → 오늘)
+    for (const ev of sheetEvents) {
+      for (const at of (dailySessions(ev) || [[ev.start, ev.end]]).flat()) {
+        const ms = at ? Date.parse(at.replace(' ', 'T') + ':00+09:00') : NaN;
+        if (ms > now && ms < next) next = ms;
+      }
+    }
+    sheetTimer = setTimeout(refreshSheetTimes, next - now);
+  }
+  function refreshSheetTimes() {
+    if (!sheetEvents.length) return;
+    $('sheetBody').querySelectorAll('.sh-time').forEach((el, i) => { el.textContent = fmtSheetTime(sheetEvents[i]); });
+    scheduleSheetRefresh();
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshSheetTimes(); });
+  window.addEventListener('pageshow', refreshSheetTimes);
+
+  function openDaySheet(dateStr) {
+    pushOverlayEntry();
+    const list = eventsBetween(dateStr, dateStr).sort((a, b) => (evPriority(b) - evPriority(a)) || a.startDate.localeCompare(b.startDate));
+
+    $('sheetDate').textContent = fmtKorDateWithDow(dateStr);
+    $('sheetCount').textContent = isEn() ? `${list.length} events` : `이벤트 ${list.length}개`;
+    const body = $('sheetBody');
+    if (!list.length) {
+      body.innerHTML = `<div class="empty-state">${isEn() ? 'No events scheduled on this date.' : '이 날짜에는 등록된 일정이 없어요.'}</div>`;
+    } else {
+      body.innerHTML = list.map(ev => {
+        const cls = evColorClass(ev);
+        const notesArr = evNotes(ev);
+        const guideBadge = notesArr.length ? `<span class="sh-pill sub">${isEn() ? 'Info' : '요약'}</span>` : '';
+        const notesHtml = notesArr.length
+          ? `<ul class="sh-notes">${notesArr.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`
+          : '';
+        return `
+          <div class="sh-row">
+            <div class="sh-bar ${cls}"></div>
+            <div class="sh-main">
+              <div class="sh-tags">
+                <span class="sh-pill ${cls}">${esc(evType(ev))}</span>
+                ${guideBadge}
+              </div>
+              <div class="sh-name">${esc(evName(ev))}</div>
+              <div class="sh-time">${fmtSheetTime(ev)}</div>
+              ${notesHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    $('daySheetBackdrop').classList.add('show');
+    body.scrollTop = 0;
+    sheetEvents = list;
+    scheduleSheetRefresh();
+  }
+  function closeDaySheet() {
+    if (!$('daySheetBackdrop').classList.contains('show')) return;
+    $('daySheetBackdrop').classList.remove('show');
+    sheetEvents = [];
+    clearTimeout(sheetTimer);
+    sheetTimer = null;
+    dropOverlayEntry();
+  }
+  function renderDayPanel(dateStr) {
+    // Keep hint count crisp without cluttering below calendar
+    const monthPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+    const cnt = eventsBetween(`${monthPrefix}-01`, `${monthPrefix}-31`).length;
+    if ($('calTotalLabel')) $('calTotalLabel').textContent = isEn() ? `${cnt} this month` : `이번 달 ${cnt}건`;
+  }
+
+  function renderEvents() {
+    const today = todayKstDate();
+    if (!selectedDate) selectedDate = today;
+    $('subInfo').textContent = isEn()
+      ? `ScrapedDuck · LeekDuck · Updated ${window.POGO_EVENTS_UPDATED || window.POGO_UPDATED}`
+      : `ScrapedDuck · LeekDuck 기준 · ${window.POGO_EVENTS_UPDATED || window.POGO_UPDATED} 갱신`;
+    const mos = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    $('calMonthTitle').textContent = isEn()
+      ? `${mos[calMonth]} ${calYear} Pokémon GO Events`
+      : `${calYear}년 ${calMonth + 1}월 포켓몬고 일정`;
+
+    const firstDay = new Date(calYear, calMonth, 1);
+    const startOffset = firstDay.getDay(); // 0=Sun
+    const gridStart = new Date(calYear, calMonth, 1 - startOffset);
+    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    const totalWeeks = Math.ceil((startOffset + daysInMonth) / 7);
+
+    // Candidate events for bars
+    const barEvents = EVENTS.filter(ev => {
+      if (!ev.startDate) return false;
+      if (!evMatchesMode(ev)) return false;
+      // Ignore very long >45-day promos in the top bar slots unless in all mode
+      const s = new Date(ev.startDate);
+      const e = new Date(ev.endDate || ev.startDate);
+      const span = (e - s) / 86400000;
+      if (span > 35 && currentEvFilter !== 'all') return false;
+      return true;
+    }).sort((a, b) => {
+      // Importance first so major events always take the top bar slots!
+      const pd = evPriority(b) - evPriority(a);
+      if (pd !== 0) return pd;
+      const as = (new Date(a.endDate || a.startDate) - new Date(a.startDate));
+      const bs = (new Date(b.endDate || b.startDate) - new Date(b.startDate));
+      if (bs !== as) return bs - as;
+      return a.startDate.localeCompare(b.startDate);
+    });
+
+    const calGrid = $('calGrid');
+    calGrid.innerHTML = '';
+
+    for (let w = 0; w < totalWeeks; w++) {
+      const weekDates = [];
+      for (let d = 0; d < 7; d++) {
+        const dt = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + w * 7 + d);
+        weekDates.push({
+          y: dt.getFullYear(),
+          m: dt.getMonth(),
+          day: dt.getDate(),
+          dow: d,
+          iso: isoOf(dt.getFullYear(), dt.getMonth(), dt.getDate())
+        });
+      }
+      const wkStart = weekDates[0].iso;
+      const wkEnd = weekDates[6].iso;
+
+      const weekEl = document.createElement('div');
+      weekEl.className = 'cal-week';
+
+      const daysEl = document.createElement('div');
+      daysEl.className = 'cal-days';
+      weekDates.forEach(wd => {
+        const btn = document.createElement('button');
+        btn.className = 'cal-cell' +
+          (wd.m !== calMonth ? ' is-out' : '') +
+          (wd.dow === 0 ? ' is-sun' : '') +
+          (wd.dow === 6 ? ' is-sat' : '') +
+          (wd.iso === today ? ' is-today' : '') +
+          (wd.iso === selectedDate ? ' is-selected' : '');
+        btn.innerHTML = `<span class="cal-dnum">${wd.day}</span>`;
+        btn.onclick = () => {
+          selectedDate = wd.iso;
+          renderEvents();
+          openDaySheet(wd.iso);
+        };
+        daysEl.appendChild(btn);
+      });
+      weekEl.appendChild(daysEl);
+
+      // Pack up to 3 lanes of spanning bars per week
+      const lanes = [[], [], []];
+      const dayTotal = [0, 0, 0, 0, 0, 0, 0];
+      const dayShown = [0, 0, 0, 0, 0, 0, 0];
+
+      const wkEvs = barEvents.filter(ev => {
+        const end = ev.endDate || ev.startDate;
+        return ev.startDate <= wkEnd && end >= wkStart;
+      });
+
+      const placed = [];
+      for (const ev of wkEvs) {
+        const end = ev.endDate || ev.startDate;
+        let c0 = weekDates.findIndex(wd => wd.iso >= ev.startDate);
+        if (c0 < 0) c0 = 0;
+        let c1 = -1;
+        for (let i = 6; i >= 0; i--) {
+          if (weekDates[i].iso <= end) { c1 = i; break; }
+        }
+        if (c1 < c0) continue;
+        for (let i = c0; i <= c1; i++) dayTotal[i]++;
+
+        let laneIdx = -1;
+        for (let l = 0; l < lanes.length; l++) {
+          const conflict = lanes[l].some(seg => !(c1 < seg.c0 || c0 > seg.c1));
+          if (!conflict) { laneIdx = l; break; }
+        }
+        if (laneIdx >= 0) {
+          lanes[laneIdx].push({ c0, c1, ev });
+          placed.push({ laneIdx, c0, c1, ev });
+          for (let i = c0; i <= c1; i++) dayShown[i]++;
+        }
+      }
+
+      if (placed.length) {
+        const barsEl = document.createElement('div');
+        barsEl.className = 'cal-bars';
+        placed.sort((a, b) => a.laneIdx - b.laneIdx || a.c0 - b.c0);
+        for (const p of placed) {
+          const b = document.createElement('button');
+          b.className = `cal-bar ${evColorClass(p.ev)}`;
+          b.style.gridRow = String(p.laneIdx + 1);
+          b.style.gridColumn = `${p.c0 + 1} / ${p.c1 + 2}`;
+          b.textContent = shortBarLabel(p.ev);
+          b.onclick = () => {
+            selectedDate = weekDates[p.c0].iso;
+            renderEvents();
+            openDaySheet(weekDates[p.c0].iso);
+          };
+          barsEl.appendChild(b);
+        }
+        weekEl.appendChild(barsEl);
+      }
+
+      // "+N" counts row
+      if (dayTotal.some((t, i) => t > dayShown[i])) {
+        const moreEl = document.createElement('div');
+        moreEl.className = 'cal-more-row';
+        for (let i = 0; i < 7; i++) {
+          const rem = dayTotal[i] - dayShown[i];
+          const sp = document.createElement('span');
+          sp.textContent = rem > 0 ? `+${rem}` : '';
+          moreEl.appendChild(sp);
+        }
+        weekEl.appendChild(moreEl);
+      }
+
+      calGrid.appendChild(weekEl);
+    }
+
+    renderDayPanel(selectedDate);
+  }
+
+  let lastPvpLeague = 'gl';
+  document.querySelectorAll('.league-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.league-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      clearTimeout(searchTimer);
+      if (btn.dataset.league === 'events') {
+        currentLeague = 'events';
+        $('pvpPanel').style.display = 'none';
+        $('eventsView').classList.add('show');
+        renderEvents();
+      } else {
+        currentLeague = lastPvpLeague;
+        listLimit = 100;
+        $('eventsView').classList.remove('show');
+        $('pvpPanel').style.display = 'block';
+        renderList();
+      }
+    });
+  });
+  document.querySelectorAll('.lp-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lp-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentLeague = btn.dataset.pvp;
+      lastPvpLeague = currentLeague;
+      listLimit = 100;
+      renderList();
+    });
+  });
+
+  $('sheetClose').addEventListener('click', closeDaySheet);
+  $('daySheetBackdrop').addEventListener('click', e => {
+    if (e.target === $('daySheetBackdrop')) closeDaySheet();
+  });
+
+  $('calPrev').addEventListener('click', () => {
+    calMonth--;
+    if (calMonth < 0) { calMonth = 11; calYear--; }
+    renderEvents();
+  });
+  $('calNext').addEventListener('click', () => {
+    calMonth++;
+    if (calMonth > 11) { calMonth = 0; calYear++; }
+    renderEvents();
+  });
+  document.querySelectorAll('.cal-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cal-mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentEvFilter = btn.dataset.evf;
+      renderEvents();
+    });
+  });
+
+  $('searchInput').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    $('clearSearch').classList.toggle('show', !!searchQuery);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(renderList, 90);
+  });
+  $('clearSearch').addEventListener('click', () => {
+    searchQuery = '';
+    $('searchInput').value = '';
+    $('clearSearch').classList.remove('show');
+    renderList();
+  });
+
+  document.querySelectorAll('#filterChips .chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#filterChips .chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      renderList();
+    });
+  });
+
+  $('backBtn').addEventListener('click', closeDetail);
+
+  // 상세 화면을 오른쪽으로 밀면 목록으로 간다.
+  // iOS WebKit은 제스처의 첫 touchmove를 막았는지로 네이티브 가로 제스처를 허용할지 정하므로,
+  // 화면을 움직이기 전이라도 오른쪽 방향이면 첫 touchmove부터 preventDefault한다.
+  (() => {
+    const dv = $('detailView');
+    const guard = $('swipeGuard');
+    let id = null, sx = 0, sy = 0, startAt = 0, minGrab = 1, active = false, locked = false;
+    const findTouch = list => Array.from(list).find(t => t.identifier === id);
+    const cancelSwipe = () => {
+      active = false;
+      if (!dv.style.transform) { dv.style.transition = ''; return; }
+      dv.style.transition = 'transform 160ms ease-out';
+      dv.style.transform = '';
+      setTimeout(() => { if (!active && !swipeCloseTimer) dv.style.transition = ''; }, 170);
+    };
+    dv.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) { // 두 번째 손가락이 닿으면 취소하고, 모두 뗄 때까지 다시 시작하지 않는다
+        if (active) cancelSwipe();
+        return;
+      }
+      active = false;
+      if (!currentPoke) return;
+      const t = e.target;
+      if (t && t.closest) {
+        if (t.closest('input[type=range]')) return;
+        const chain = t.closest('.evo-chain'); // 가로 스크롤이 왼쪽 끝이 아니면 스크롤에 맡긴다
+        if (chain && chain.scrollLeft > 0) return;
+      }
+      // 버튼 위의 작은 떨림까지 막으면 iOS에서 탭이 취소될 수 있다
+      minGrab = t && t.closest && t.closest('button') ? 5 : 1;
+      id = e.touches[0].identifier;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      startAt = e.timeStamp;
+      active = true;
+      locked = false;
+      dv.style.transition = 'none';
+    }, { passive: true });
+    dv.addEventListener('touchmove', e => {
+      if (!active) return;
+      if (!currentPoke) { // 미는 도중 뒤로 가기로 이미 닫힘
+        if (e.cancelable) e.preventDefault();
+        return;
+      }
+      const t = findTouch(e.touches);
+      if (!t || e.touches.length !== 1) { cancelSwipe(); return; }
+      const mx = t.clientX - sx;
+      const my = Math.abs(t.clientY - sy);
+      // 가로로 잡은 뒤에는 조금 흔들려도 유지하고, 세로가 뚜렷하게 커지면 취소한다
+      if (locked ? my > Math.max(0, mx) + 12 : (my > 10 && my >= Math.abs(mx))) { cancelSwipe(); return; }
+      if (mx > 10 && mx > my) locked = true;
+      // 막는 기준은 닫는 기준보다 느슨하다. 첫 touchmove를 놓치면 iOS에서 되돌릴 수 없기 때문이다
+      if (e.cancelable && (locked || (mx >= minGrab && mx > my))) e.preventDefault();
+      if (locked) dv.style.transform = `translateX(${Math.max(0, mx)}px)`;
+    }, { passive: false });
+    dv.addEventListener('touchend', e => {
+      const t = active && findTouch(e.changedTouches);
+      if (!t) return;
+      if (!currentPoke) { active = false; return; }
+      const mx = t.clientX - sx;
+      const my = Math.abs(t.clientY - sy);
+      // 55px을 넘겼거나 짧아도 빠르게 튕긴 경우. 어느 쪽이든 손을 뗀 곳이 가로로 더 멀어야 한다
+      const far = mx > 55 || (mx > 24 && mx / Math.max(1, e.timeStamp - startAt) > 0.3);
+      if (!locked || mx <= my || !far) { cancelSwipe(); return; }
+      active = false;
+      dv.style.transition = 'transform 160ms ease-out';
+      dv.style.transform = 'translateX(100%)';
+      guard.classList.add('show');
+      swipeCloseTimer = setTimeout(closeDetail, 150);
+    }, { passive: true });
+    dv.addEventListener('touchcancel', () => { if (active) cancelSwipe(); }, { passive: true });
+    // 닫히는 중에 시작된 터치는 덮개가 사라진 뒤에도 끝까지 이 요소가 받는다
+    ['touchstart', 'touchmove', 'touchend'].forEach(type => {
+      guard.addEventListener(type, e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+    });
+  })();
+  $('favBtn').addEventListener('click', () => {
+    if (!currentPoke) return;
+    toggleFav(currentPoke.id);
+    $('favBtn').textContent = isFav(currentPoke.id) ? '★' : '☆';
+  });
+
+  ['sA', 'sD', 'sH'].forEach(id => {
+    $(id).addEventListener('input', e => {
+      const val = Number(e.target.value);
+      if (id === 'sA') ivA = val;
+      if (id === 'sD') ivD = val;
+      if (id === 'sH') ivH = val;
+      renderDetail();
+    });
+  });
+
+  document.querySelectorAll('.step-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const stat = btn.dataset.stat;
+      const d = Number(btn.dataset.delta);
+      if (stat === 'a') ivA = Math.max(0, Math.min(15, ivA + d));
+      if (stat === 'd') ivD = Math.max(0, Math.min(15, ivD + d));
+      if (stat === 'h') ivH = Math.max(0, Math.min(15, ivH + d));
+      renderDetail();
+    });
+  });
+
+  document.querySelectorAll('#floorChips .opt-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#floorChips .opt-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ivFloor = Number(btn.dataset.floor);
+      listDirty = true;
+      renderDetail();
+    });
+  });
+
+  document.querySelectorAll('#lvChips .opt-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#lvChips .opt-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      maxLv = Number(btn.dataset.maxlv);
+      listDirty = true;
+      renderDetail();
+    });
+  });
+
+  $('saveIvBtn').addEventListener('click', () => {
+    if (!currentPoke) return;
+    const t = computeTable(currentPoke, ivFloor, maxLv);
+    const e = t.byKey.get(`${ivA}_${ivD}_${ivH}`);
+    if (!e) {
+      showToast(isEn() ? 'Below current IV floor' : '현재 바닥값 범위 밖이에요');
+      return;
+    }
+    const payload = { a: e.a, d: e.d, h: e.h, rank: e.rank, cp: e.cp, lv: e.lv, spPct: e.spPct };
+    const res = store.set(saveIvKey(currentPoke.id, e.a, e.d, e.h), JSON.stringify(payload));
+    if (!res) { showToast(saveFailText()); return; }
+    listDirty = true;
+    renderDetail();
+    showToast((isEn() ? `Saved ${e.a}/${e.d}/${e.h} (#${e.rank})` : `${e.a}/${e.d}/${e.h} (#${e.rank}) 저장했어요`) + (res === 'temp' ? tempText() : ''));
+  });
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentLang = btn.dataset.lang === 'en' ? 'en' : 'ko';
+      store.set('pogo_lang', currentLang);
+      applyLangUI();
+      if (currentLeague === 'events') renderEvents();
+      else renderList();
+      if (currentPoke) renderDetail();
+    });
+  });
+
+  applyLangUI();
+  renderList();
+})();
+</script>
+</body>
+</html>
